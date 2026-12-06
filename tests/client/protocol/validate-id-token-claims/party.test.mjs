@@ -9,6 +9,8 @@ test("accepts a single audience or a matching authorized party", () => {
 });
 
 test.each([
+  [{ aud: "other" }, "ID Token audience does not match the client."],
+  [{ aud: ["other", "another"], azp: "web-app" }, "ID Token audience does not match the client."],
   [{ azp: "other" }, "ID Token authorized party does not match the client."],
   [{ azp: 7 }, "ID Token authorized party does not match the client."],
   [{ aud: ["web-app", "other"] }, "ID Token audience requires a matching authorized party."],

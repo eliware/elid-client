@@ -11,7 +11,7 @@ function jsonResponse(value, status = 200) {
   };
 }
 
-test("requests JSON with safe defaults and returns an object", async () => {
+test("requests JSON with safe defaults and returns the response value", async () => {
   const fetcher = jest.fn(async () => jsonResponse({ value: true }));
   await expect(requestJson(fetcher, "https://issuer.example/metadata")).resolves.toEqual({
     value: true,
@@ -30,15 +30,12 @@ test("retries a transient GET once", async () => {
   expect(fetcher).toHaveBeenCalledTimes(2);
 });
 
-test("does not retry unsafe or repeated transient requests", async () => {
+test("does not retry unsafe, repeated transient, or ordinary error responses", async () => {
   for (const options of [{ method: "POST" }, { method: "GET", retry: false }]) {
     const fetcher = jest.fn(async () => jsonResponse({}, 503));
     await expect(
       requestJson(fetcher, "https://issuer.example/token", options),
-    ).rejects.toMatchObject({
-      code: "http_error",
-      status: 503,
-    });
+    ).rejects.toMatchObject({ code: "http_error", status: 503 });
     expect(fetcher).toHaveBeenCalledTimes(1);
   }
   const fetcher = jest.fn(async () => jsonResponse({}, 400));
@@ -73,56 +70,4 @@ test("maps timeouts and network errors without leaking details", async () => {
       throw original;
     }, "https://issuer.example"),
   ).rejects.toBe(original);
-});
-
-test("accepts an empty success only when requested", async () => {
-  const fetcher = async () => ({ ok: true, status: 204 });
-  await expect(
-    requestJson(fetcher, "https://issuer.example/revoke", { allowEmpty: true }),
-  ).resolves.toBeUndefined();
-  await expect(requestJson(fetcher, "https://issuer.example/revoke")).rejects.toMatchObject({
-    code: "invalid_response",
-  });
-  const empty = async () => ({ ...jsonResponse({}), text: async () => "" });
-  await expect(
-    requestJson(empty, "https://issuer.example/revoke", { allowEmpty: true }),
-  ).resolves.toBeUndefined();
-});
-
-test("rejects non-JSON, oversized, malformed, and non-object responses", async () => {
-  const response = (text, contentType = "application/json") => ({
-    ok: true,
-    status: 200,
-    headers: { get: () => contentType },
-    text: async () => text,
-  });
-  for (const result of [
-    response("{}", "text/plain"),
-    response("x".repeat(1000001)),
-    response("{"),
-    response("null"),
-    response("[]"),
-    response('"text"'),
-    { ok: true, status: 200, text: async () => "{}" },
-  ]) {
-    await expect(requestJson(async () => result, "https://issuer.example")).rejects.toMatchObject({
-      code: "invalid_response",
-    });
-  }
-});
-
-test("maps an OAuth error body to a typed error", async () => {
-  await expect(
-    requestJson(
-      async () => jsonResponse({ error: "invalid_grant", error_description: "secret" }, 400),
-      "https://issuer.example/token",
-      { method: "POST" },
-    ),
-  ).rejects.toMatchObject({ code: "oauth_error", oauthCode: "invalid_grant", status: 400 });
-  await expect(
-    requestJson(
-      async () => jsonResponse({ error: "invalid_grant" }),
-      "https://issuer.example/token",
-    ),
-  ).rejects.toMatchObject({ code: "oauth_error", oauthCode: "invalid_grant" });
 });

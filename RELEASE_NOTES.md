@@ -4,11 +4,17 @@
 
 ### Changed
 
-- Use default exports for internal client modules and keep the package API stable.
-- Update dependencies and repository conventions for Eliware Test 17.0.0.
-- Align the package identity with repository record E-1041.
-- Use `@eliware/common/log` for logger imports and types.
-- Remove obsolete shared operations guidance and application responsibility notes.
+- Use default exports for internal client methods while preserving the public package API.
+- Replace `@eliware/log` with `@eliware/common/log` for runtime logging and logger types.
+- Split client settings validation and HTTP response handling into focused modules.
+- Clarify package contents, authorization transactions, callback errors, and token results.
+- Remove obsolete shared operations and application responsibility guidance.
+- Update runtime dependencies to `@eliware/common` 17.0.0 and `jose` 6.3.0.
+
+### Fixed
+
+- Reject ID Tokens when expiration occurs at or before the current time, without clock tolerance.
+- Require the client ID in every ID Token audience, also when a token has multiple audiences.
 
 ## 15.0.2 — 2026-10-30
 

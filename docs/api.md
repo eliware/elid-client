@@ -17,27 +17,27 @@ const client = createEliDClient({
 });
 ```
 
-| Option                  | Required | Description                                                                                    |
-| ----------------------- | -------- | ---------------------------------------------------------------------------------------------- |
-| `issuer`                | Yes      | The exact issuer URL from EliD discovery.                                                      |
-| `clientId`              | Yes      | The client ID registered for this application.                                                 |
-| `clientSecret`          | No       | The secret for a confidential client. Keep it on the server.                                   |
-| `redirectUri`           | Yes      | The exact registered HTTPS callback URI without a query or fragment.                           |
-| `scopes`                | Yes      | Unique OAuth scope values. Include `openid` for user sign-in.                                  |
-| `resource`              | No       | The API resource identifier. EliD must advertise resource indicator support.                   |
-| `timeoutMs`             | No       | The request timeout in milliseconds. The default is `5000`.                                    |
-| `metadataCacheMs`       | No       | The issuer metadata cache period in milliseconds. The default is `300000`.                     |
-| `clockToleranceSeconds` | No       | The allowed issue-time difference. It does not extend ID Token expiration. The default is `5`. |
-| `maxIdTokenAgeSeconds`  | No       | The maximum age of an ID Token. The default is `86400` seconds.                                |
-| `fetch`                 | No       | A replacement Fetch function for controlled transports. The default is `globalThis.fetch`.     |
-| `now`                   | No       | A clock that returns milliseconds since the Unix epoch. The default is `Date.now`.             |
-| `logger`                | No       | A logger object with `info` and optional `debug` methods. The default is `@eliware/log`.       |
+| Option                  | Required | Description                                                                                     |
+| ----------------------- | -------- | ----------------------------------------------------------------------------------------------- |
+| `issuer`                | Yes      | The exact issuer URL from EliD discovery.                                                       |
+| `clientId`              | Yes      | The client ID registered for this application.                                                  |
+| `clientSecret`          | No       | The secret for a confidential client. Keep it on the server.                                    |
+| `redirectUri`           | Yes      | The exact registered HTTPS callback URI without a query or fragment.                            |
+| `scopes`                | Yes      | Unique OAuth scope values. Include `openid` for user sign-in.                                   |
+| `resource`              | No       | The API resource identifier. EliD must advertise resource indicator support.                    |
+| `timeoutMs`             | No       | The request timeout in milliseconds. The default is `5000`.                                     |
+| `metadataCacheMs`       | No       | The issuer metadata cache period in milliseconds. The default is `300000`.                      |
+| `clockToleranceSeconds` | No       | The allowed issue-time difference. It does not extend ID Token expiration. The default is `5`.  |
+| `maxIdTokenAgeSeconds`  | No       | The maximum age of an ID Token. The default is `86400` seconds.                                 |
+| `fetch`                 | No       | A replacement Fetch function for controlled transports. The default is `globalThis.fetch`.      |
+| `now`                   | No       | A clock that returns milliseconds since the Unix epoch. The default is `Date.now`.              |
+| `logger`                | No       | A logger object with `info` and optional `debug` methods. The default is `@eliware/common/log`. |
 
-Pass a logger from `@eliware/log` to enable debug records:
+Pass a logger from `@eliware/common/log` to enable debug records:
 
 ```js
 import { createEliDClient } from "@eliware/elid-client";
-import { createLogger } from "@eliware/log";
+import { createLogger } from "@eliware/common/log";
 
 const logger = createLogger({ level: "debug", format: "json", timestamp: true });
 const client = createEliDClient({

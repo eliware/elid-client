@@ -1,4 +1,4 @@
-import type { LoggerWithConfiguredLevels } from "@eliware/log";
+import type { LoggerWithConfiguredLevels } from "@eliware/common/log";
 
 export type AuthorizationTransaction = {
   state: string;

@@ -15,7 +15,6 @@ directives:
         Configure the issuer, client ID, redirect URI, scopes, and resource for each application
         at runtime.
       - Give each application a distinct client and an exact registered redirect URI.
-      - Keep domain routing and login branding in EliD configuration.
       - Follow RFC 9700 and RFC 10017 for OAuth and browser application guidance.
       - Use OpenID Connect when an application signs in a user.
       - >-
@@ -62,14 +61,11 @@ directives:
         protected resources.
       - >-
         Keep `docs/` focused on end-user installation, configuration, API, and usage guidance.
-      - >-
-        Keep user provisioning, application roles, routes, and authorization policy in each
-        owning application.
       - Add timeouts, response checks, safe retries where allowed, and typed protocol errors.
       - >-
         Redact diagnostics and exclude credentials, authorization codes, tokens, verifiers, and
         user input from logs.
-      - Use `@eliware/log` with an injectable logger and structured operation context.
+      - Use `@eliware/common/log` with an injectable logger and structured operation context.
       - >-
         Replace the greeting sample with focused native ESM modules and align exports with
         declarations.
@@ -80,16 +76,7 @@ directives:
       - >-
         Keep production credentials out of smoke setup and production issuers out of automated
         tests.
-      - Keep package metadata and lockfile versions aligned for each release.
-      - Keep one dated release notes section for each package version.
-      - >-
-        Run `npm ci`, `npm test`, `npm run typecheck`, and `npm run pack` before release
-        consideration.
-      - Publish only through the approved Operations release handoff.
     donts:
-      - >-
-        Do not include consumer migration inventories or repository development instructions in
-        `docs/`.
       - Do not ship browser OAuth code, browser UI, or application session storage.
       - Do not claim that package metadata provides application session management.
       - Do not expose client secrets or server-held tokens to browser JavaScript.
@@ -103,9 +90,7 @@ directives:
       - Do not add resource-server validation or token introspection to this client library.
       - Do not duplicate MCP resource-server validation in this client library.
       - Do not combine MCP authorization with user sign-in.
-      - >-
-        Do not move application routes, cookie policy, CSRF protection, session storage, or
-        authorization rules into this library.
+      - Do not add session storage or application authorization rules to this library.
       - Do not move user provisioning or application roles into this library.
       - Do not call the greeting scaffold the finished EliD client.
       - Do not log credentials, authorization codes, tokens, verifiers, or user input.

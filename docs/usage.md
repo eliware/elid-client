@@ -11,7 +11,7 @@ npm install @eliware/elid-client
 ```
 
 Import the public API from `@eliware/elid-client`. The package uses native ESM and exposes TypeScript declarations.
-Install a published release from public npm. Each release uses a `MAJOR.MINOR.PATCH` version and npm provenance.
+Install the package from npm.
 Import the supported API from the package root. The archive includes source files, documentation, examples, specifications, and package metadata.
 
 ## Configure a client
@@ -54,9 +54,9 @@ Set `NODE_EXTRA_CA_CERTS` before Node.js starts when a local test issuer uses a 
 
 Call `createAuthorizationRequest()` before redirecting the user. Store the returned transaction in the application session store on the server. Do not store it in browser JavaScript or browser storage.
 
-When the callback arrives, atomically consume the saved transaction. Pass its state and the returned code to `exchangeAuthorizationCode()`. Process an authorization denial as an `ElidClientError` with the `authorization_error` code. Keep session creation, cookie policy, CSRF protection, and application routes in the consuming application.
+When the callback arrives, atomically consume the saved transaction. Pass its state and the returned code to `exchangeAuthorizationCode()`. Process an authorization denial as an `ElidClientError` with the `authorization_error` code.
 
-This framework-neutral example shows the application responsibilities:
+Save the transaction before redirecting the user:
 
 ```js
 const { authorizationUrl, transaction } = await client.createAuthorizationRequest();
@@ -92,7 +92,7 @@ Pass the saved `identity` to `refreshTokens()` too. The refreshed result keeps i
 
 OAuth-only clients can refresh without a nonce. Save replacement tokens atomically. The refresh result can omit an ID Token. Keep the prior verified identity when that happens. Call `revokeToken()` when the application ends its session or stops using a token.
 
-Token responses include a bearer `accessToken`. They can include a `refreshToken`, `expiresIn`, and granted `scope`. OpenID Connect responses can also include `idToken`, `idTokenClaims`, and `identity`. Each of these fields is optional. The application must define how it stores tokens and responds when a token expires or refresh fails.
+Token responses include a bearer `accessToken`. They can include a `refreshToken`, `expiresIn`, and granted `scope`. OpenID Connect responses can also include `idToken`, `idTokenClaims`, and `identity`. Each of these fields is optional.
 
 ## Run the discovery example
 

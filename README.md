@@ -59,7 +59,7 @@ Import `createEliDClient` and `ElidClientError` from the package root. Read the 
 
 ## Packaging
 
-Install a published version from npm. The package uses native ESM and includes TypeScript declarations.
+Install the package with npm. The package uses native ESM and includes TypeScript declarations.
 
 ## Examples
 

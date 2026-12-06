@@ -2,6 +2,8 @@
 
 The package exports `createEliDClient` and `ElidClientError` from its root. The client supports Node.js server-side OAuth and OpenID Connect flows.
 
+The published package includes `src/`, `docs/`, `examples/`, and `specs/`. It also includes the README, license, release notes, package metadata, and repository instructions.
+
 ## Create a client
 
 ```js
@@ -76,6 +78,8 @@ return redirect(authorizationUrl);
 
 The method creates random `state` and PKCE verifier values. When scopes include `openid`, it also creates a nonce. It returns the verifier in `transaction` so the application can store it server-side. Do not send the transaction to browser JavaScript or browser storage.
 
+The result contains `authorizationUrl` and `transaction`. The transaction contains `state`, `codeVerifier`, `redirectUri`, and `scopes`. It can also contain `nonce` and `resource`. The nonce appears only when scopes include `openid`.
+
 Store each transaction once in the application session store. Consume and delete it when the callback arrives. This library does not provide session storage or callback routes.
 
 ## Send the authorization code
@@ -91,6 +95,8 @@ const tokens = await client.exchangeAuthorizationCode({
 
 The client checks the returned state and the saved transaction before it sends the code. It sends the same redirect URI, PKCE verifier, and resource value. When scopes include `openid`, it requires and verifies an ID Token. It checks the signature, issuer, audience, `azp` claim, expiration, issue time, and nonce. It rejects ID Tokens older than `maxIdTokenAgeSeconds`.
 
+If the callback contains an `error`, pass it in the `error` field. The method throws `ElidClientError` with code `authorization_error`. It sets `oauthCode` when the callback error is a string.
+
 When scopes omit `openid`, the request omits the OIDC nonce. The client accepts a token response without an ID Token and returns no ID Token or identity fields. Use OAuth-only scopes for API access without user sign-in.
 
 An OpenID Connect result includes the bearer access token, optional refresh token, ID Token claims, and stable identity pair:
@@ -100,6 +106,21 @@ tokens.identity; // { issuer, subject }
 ```
 
 Do not decode access tokens to identify users or infer audiences. Use the ID Token for sign-in claims. Use application policy to authorize users.
+
+Token methods return a `TokenSet` with these fields:
+
+| Field           | Required | Description                                                                                |
+| --------------- | -------- | ------------------------------------------------------------------------------------------ |
+| `accessToken`   | Yes      | The bearer access token.                                                                   |
+| `tokenType`     | Yes      | The token type, which is always `Bearer`.                                                  |
+| `refreshToken`  | No       | A refresh token. The refresh method keeps the submitted value when no replacement arrives. |
+| `expiresIn`     | No       | The token lifetime in seconds, when the issuer returns it.                                 |
+| `scope`         | No       | The granted scopes, when the issuer returns them.                                          |
+| `idToken`       | No       | The signed ID Token, when the issuer returns one.                                          |
+| `idTokenClaims` | No       | The claims from a verified ID Token.                                                       |
+| `identity`      | No       | The stable `{ issuer, subject }` identity from a verified ID Token.                        |
+
+OAuth-only results omit `idToken`, `idTokenClaims`, and `identity`.
 
 ## Read UserInfo
 
@@ -157,4 +178,4 @@ Common error codes include:
 
 Other codes can report invalid method arguments or UserInfo subject mismatches. Process errors by `code`, and use `oauthCode` only for provider-specific details. Do not show raw error messages to end users.
 
-Process errors at the application boundary. Do not log authorization codes, tokens, client secrets, transaction verifiers, or user input.
+Do not log authorization codes, tokens, client secrets, transaction verifiers, or user input.

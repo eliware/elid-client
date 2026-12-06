@@ -10,9 +10,8 @@ Run this command in the consuming application:
 npm install @eliware/elid-client
 ```
 
-Import the public API from `@eliware/elid-client`. The package uses native ESM and exposes TypeScript declarations.
-Install the package from npm.
-Import the supported API from the package root. The archive includes source files, documentation, examples, specifications, and package metadata.
+Import the public API from the package root. The package uses native ESM and includes TypeScript declarations.
+The published package includes source files, guides, examples, specifications, package metadata, and release notes.
 
 ## Configure a client
 
@@ -54,7 +53,7 @@ Set `NODE_EXTRA_CA_CERTS` before Node.js starts when a local test issuer uses a 
 
 Call `createAuthorizationRequest()` before redirecting the user. Store the returned transaction in the application session store on the server. Do not store it in browser JavaScript or browser storage.
 
-When the callback arrives, atomically consume the saved transaction. Pass its state and the returned code to `exchangeAuthorizationCode()`. Process an authorization denial as an `ElidClientError` with the `authorization_error` code.
+When the callback arrives, atomically consume the saved transaction. Pass its state and returned code to `exchangeAuthorizationCode()`. Pass a callback error in the `error` field. The client reports a denial as `ElidClientError` with code `authorization_error`.
 
 Save the transaction before redirecting the user:
 
@@ -64,7 +63,7 @@ await transactionStore.saveOnce(sessionId, transaction);
 return redirect(authorizationUrl);
 ```
 
-In the callback route, load and delete the transaction before exchanging the code:
+When handling the callback, load and delete the transaction before exchanging the code:
 
 ```js
 const transaction = await transactionStore.consumeOnce(sessionId);

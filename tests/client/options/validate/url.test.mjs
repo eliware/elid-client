@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateUrl } from "../../../../src/client/options/validate/url.mjs";
+import validateUrl from "../../../../src/client/options/validate/url.mjs";
 
 test("accepts secure absolute URLs and preserves their form", () => {
   expect(validateUrl("https://issuer.example/path", "issuer").href).toBe(

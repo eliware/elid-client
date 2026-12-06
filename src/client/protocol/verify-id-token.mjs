@@ -1,8 +1,8 @@
 import { jwtVerify } from "jose";
 import { ElidClientError } from "../errors/client-error.mjs";
-import { validateIdTokenClaims } from "./validate-id-token-claims.mjs";
+import validateIdTokenClaims from "./validate-id-token-claims.mjs";
 
-export async function verifyIdToken(
+export default async function verifyIdToken(
   token,
   {
     clientId,

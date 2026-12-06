@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { requestToken } from "../../../src/client/protocol/request.mjs";
+import requestToken from "../../../src/client/protocol/request.mjs";
 
 test("posts a form-encoded token request with discovered client authentication", async () => {
   const fetcher = jest.fn(async () => ({

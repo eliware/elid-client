@@ -1,8 +1,8 @@
-import { requestJson } from "../../http/request-json.mjs";
-import { createDiscoveryUrl } from "./discovery-url.mjs";
-import { validateMetadata } from "../validate/metadata.mjs";
+import requestJson from "../../http/request-json.mjs";
+import createDiscoveryUrl from "./discovery-url.mjs";
+import validateMetadata from "../validate/metadata.mjs";
 
-export function createMetadataLoader(config) {
+export default function createMetadataLoader(config) {
   let cache;
   let pending;
   let expiresAt = 0;

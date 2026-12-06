@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateIdTokenClaims } from "../../../src/client/protocol/validate-id-token-claims.mjs";
+import validateIdTokenClaims from "../../../src/client/protocol/validate-id-token-claims.mjs";
 
 test("coordinates identity, party, and nonce validation", () => {
   const payload = {

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateIdTokenIdentity } from "../../../../src/client/protocol/validate-id-token-claims/identity.mjs";
+import validateIdTokenIdentity from "../../../../src/client/protocol/validate-id-token-claims/identity.mjs";
 
 const nowSeconds = 100000;
 const claims = { sub: "user-1", iat: nowSeconds, exp: nowSeconds + 300 };

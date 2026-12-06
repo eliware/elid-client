@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateAuthorizationResponse(input) {
+export default function validateAuthorizationResponse(input) {
   if (input.error !== undefined) {
     const error = new ElidClientError(
       "authorization_error",

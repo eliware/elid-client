@@ -2,7 +2,7 @@ import { jwtVerify } from "jose";
 import { expect, jest, test } from "@jest/globals";
 import { createOidcKeys } from "../../../../test-fixtures/create-oidc-keys.mjs";
 import { signIdToken } from "../../../../test-fixtures/sign-id-token.mjs";
-import { createJwksResolver } from "../../../../src/client/discovery/create/jwks-resolver.mjs";
+import createJwksResolver from "../../../../src/client/discovery/create/jwks-resolver.mjs";
 
 test("resolves and caches public JWKS keys with injected safe fetch", async () => {
   const keys = await createOidcKeys();

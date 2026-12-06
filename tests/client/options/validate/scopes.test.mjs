@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateScopes } from "../../../../src/client/options/validate/scopes.mjs";
+import validateScopes from "../../../../src/client/options/validate/scopes.mjs";
 
 test("copies valid unique OAuth scopes with or without openid", () => {
   const scopes = ["openid", "profile"];

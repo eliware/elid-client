@@ -1,7 +1,7 @@
-import { createJwksResolver } from "../discovery/create/jwks-resolver.mjs";
-import { verifyIdToken } from "./verify-id-token.mjs";
+import createJwksResolver from "../discovery/create/jwks-resolver.mjs";
+import verifyIdToken from "./verify-id-token.mjs";
 
-export function createIdTokenVerifier(config) {
+export default function createIdTokenVerifier(config) {
   let jwksUri;
   let keyResolver;
   return async function verifyClaims(idToken, nonce, metadata, allowMissingNonce) {

@@ -1,9 +1,9 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
-import { validateCapabilities } from "./capabilities.mjs";
-import { validateClientAuthentication } from "./client-authentication.mjs";
-import { validateEndpoints } from "./endpoints.mjs";
+import validateCapabilities from "./capabilities.mjs";
+import validateClientAuthentication from "./client-authentication.mjs";
+import validateEndpoints from "./endpoints.mjs";
 
-export function validateMetadata(metadata, issuer) {
+export default function validateMetadata(metadata, issuer) {
   if (metadata.issuer !== issuer) {
     throw new ElidClientError(
       "issuer_mismatch",

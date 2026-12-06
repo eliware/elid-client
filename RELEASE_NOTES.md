@@ -1,5 +1,13 @@
 # Release Notes
 
+## 17.0.0 — 2026-12-06
+
+### Changed
+
+- Use default exports for internal client modules and keep the package API stable.
+- Update dependencies and repository conventions for Eliware Test 17.0.0.
+- Align the package identity with repository record E-1041.
+
 ## 15.0.2 — 2026-10-30
 
 ### Added

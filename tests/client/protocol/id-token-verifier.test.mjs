@@ -1,7 +1,7 @@
 import { expect, jest, test } from "@jest/globals";
 import { createOidcKeys } from "../../../test-fixtures/create-oidc-keys.mjs";
 import { signIdToken } from "../../../test-fixtures/sign-id-token.mjs";
-import { createIdTokenVerifier } from "../../../src/client/protocol/id-token-verifier.mjs";
+import createIdTokenVerifier from "../../../src/client/protocol/id-token-verifier.mjs";
 
 const issuer = "https://issuer.example";
 const now = Date.UTC(2026, 0, 1);

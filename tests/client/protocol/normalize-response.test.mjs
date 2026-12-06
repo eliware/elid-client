@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { normalizeTokenResponse } from "../../../src/client/protocol/normalize-response.mjs";
+import normalizeTokenResponse from "../../../src/client/protocol/normalize-response.mjs";
 
 test("normalizes an OAuth token response", () => {
   expect(

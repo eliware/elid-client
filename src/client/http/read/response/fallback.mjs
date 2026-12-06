@@ -1,7 +1,7 @@
 import { ElidClientError } from "../../../errors/client-error.mjs";
-import { validateResponseSize } from "./size.mjs";
+import validateResponseSize from "./size.mjs";
 
-export async function readResponseFallback(response) {
+export default async function readResponseFallback(response) {
   let text;
   try {
     text = await response.text();

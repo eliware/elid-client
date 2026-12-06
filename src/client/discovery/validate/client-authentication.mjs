@@ -2,7 +2,7 @@ import { ElidClientError } from "../../errors/client-error.mjs";
 
 const supportedMethods = new Set(["client_secret_basic", "client_secret_post", "none"]);
 
-export function validateClientAuthentication(metadata) {
+export default function validateClientAuthentication(metadata) {
   const methods = metadata.token_endpoint_auth_methods_supported ?? ["client_secret_basic"];
   if (
     !Array.isArray(methods) ||

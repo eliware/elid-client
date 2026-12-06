@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateAuthorizationResponse } from "../../../../src/client/authorization/validate-transaction/response.mjs";
+import validateAuthorizationResponse from "../../../../src/client/authorization/validate-transaction/response.mjs";
 
 function captureError(callback) {
   try {

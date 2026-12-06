@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateOptions } from "../../../../src/client/options/validate/options.mjs";
+import validateOptions from "../../../../src/client/options/validate/options.mjs";
 
 const validOptions = {
   issuer: "https://issuer.example",

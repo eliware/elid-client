@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateClientSettings(options) {
+export default function validateClientSettings(options) {
   if (typeof options.clientId !== "string" || options.clientId.length === 0) {
     throw new ElidClientError("invalid_configuration", "clientId must be a nonempty string.");
   }

@@ -1,6 +1,10 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateUrl(value, name, { allowLoopbackHttp = false, allowQuery = false } = {}) {
+export default function validateUrl(
+  value,
+  name,
+  { allowLoopbackHttp = false, allowQuery = false } = {},
+) {
   const authority =
     typeof value === "string" ? value.match(/^[a-z][a-z\d+.-]*:\/\/([^/?#]*)/iu)?.[1] : undefined;
   let url;

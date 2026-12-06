@@ -1,6 +1,6 @@
 {
   "name": "@eliware/elid-client",
-  "version": "15.0.2",
+  "version": "17.0.0",
   "type": "module",
   "description": "Node.js server-side OAuth and OpenID Connect client for EliD applications.",
   "keywords": [
@@ -47,10 +47,10 @@
   },
   "dependencies": {
     "@eliware/log": "^15.0.1",
-    "jose": "^6.2.14"
+    "jose": "^6.3.0"
   },
   "devDependencies": {
-    "@eliware/test": "^15.0.1",
+    "@eliware/test": "^17.0.0",
     "typescript": "^7.0.2"
   },
   "jest": {
@@ -100,7 +100,7 @@
     "url": "https://github.com/eliware/elid-client/issues"
   },
   "eliware": {
-    "id": "E-1331",
+    "id": "E-1041",
     "apply": [
       "general",
       "library",

@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { getUserInfo } from "../../../src/client/userinfo/get-user-info.mjs";
+import getUserInfo from "../../../src/client/userinfo/get-user-info.mjs";
 
 test("sends an opaque access token to the discovered UserInfo endpoint", async () => {
   const fetcher = jest.fn(async (_url, options) => ({

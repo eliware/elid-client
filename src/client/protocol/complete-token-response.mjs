@@ -1,8 +1,8 @@
 import { ElidClientError } from "../errors/client-error.mjs";
-import { normalizeTokenResponse } from "./normalize-response.mjs";
-import { validateTokenResponse } from "./token-response.mjs";
+import normalizeTokenResponse from "./normalize-response.mjs";
+import validateTokenResponse from "./token-response.mjs";
 
-export function createTokenResponseCompleter(config, verifyClaims) {
+export default function createTokenResponseCompleter(config, verifyClaims) {
   return async function completeTokenResponse(
     response,
     nonce,

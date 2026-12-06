@@ -16,4 +16,5 @@ Thumbs.db
 .vscode/
 generated/
 .env*
-!.env*.example
+!.env.example
+!**/.env.example

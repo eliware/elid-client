@@ -1,4 +1,4 @@
-export function normalizeTokenResponse(response) {
+export default function normalizeTokenResponse(response) {
   return {
     accessToken: response.access_token,
     refreshToken: response.refresh_token,

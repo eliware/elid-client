@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateTransactionState(state, transaction) {
+export default function validateTransactionState(state, transaction) {
   if (typeof transaction !== "object" || transaction === null) {
     throw new ElidClientError(
       "invalid_transaction",

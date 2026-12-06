@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateClientSettings } from "../../../../src/client/options/validate/client-settings.mjs";
+import validateClientSettings from "../../../../src/client/options/validate/client-settings.mjs";
 
 const valid = { clientId: "web-app" };
 

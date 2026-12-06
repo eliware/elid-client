@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateIdTokenNonce } from "../../../../src/client/protocol/validate-id-token-claims/nonce.mjs";
+import validateIdTokenNonce from "../../../../src/client/protocol/validate-id-token-claims/nonce.mjs";
 
 test("requires a matching nonce unless a refresh token omits it", () => {
   expect(validateIdTokenNonce({ nonce: "nonce" }, { nonce: "nonce" })).toBeUndefined();

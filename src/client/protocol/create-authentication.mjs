@@ -4,7 +4,7 @@ function encodeBasicValue(value) {
   return new URLSearchParams({ value }).toString().slice("value=".length);
 }
 
-export function createClientAuthentication(config, metadata) {
+export default function createClientAuthentication(config, metadata) {
   const methods = metadata.token_endpoint_auth_methods_supported;
   if (config.clientSecret) {
     if (methods.includes("client_secret_basic")) {

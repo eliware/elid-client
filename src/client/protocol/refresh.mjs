@@ -1,7 +1,12 @@
 import { ElidClientError } from "../errors/client-error.mjs";
-import { requestToken } from "./request.mjs";
+import requestToken from "./request.mjs";
 
-export async function requestRefreshToken(fetchImplementation, config, metadata, refreshToken) {
+export default async function requestRefreshToken(
+  fetchImplementation,
+  config,
+  metadata,
+  refreshToken,
+) {
   if (typeof refreshToken !== "string" || refreshToken.length === 0) {
     throw new ElidClientError("invalid_argument", "refreshToken must be a nonempty string.");
   }

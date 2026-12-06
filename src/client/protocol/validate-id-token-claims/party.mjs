@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateIdTokenParty(payload, { clientId }) {
+export default function validateIdTokenParty(payload, { clientId }) {
   if (payload.azp !== undefined && (typeof payload.azp !== "string" || payload.azp !== clientId)) {
     throw new ElidClientError(
       "invalid_id_token",

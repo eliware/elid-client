@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateResponseSize } from "../../../../../src/client/http/read/response/size.mjs";
+import validateResponseSize from "../../../../../src/client/http/read/response/size.mjs";
 
 test("accepts responses up to the byte limit", () => {
   expect(() => validateResponseSize(1000000)).not.toThrow();

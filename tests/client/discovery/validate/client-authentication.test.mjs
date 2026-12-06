@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateClientAuthentication } from "../../../../src/client/discovery/validate/client-authentication.mjs";
+import validateClientAuthentication from "../../../../src/client/discovery/validate/client-authentication.mjs";
 
 test("supports advertised authentication methods and the basic default", () => {
   expect(

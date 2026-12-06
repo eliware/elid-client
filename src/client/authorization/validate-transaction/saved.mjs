@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateSavedTransaction(transaction, config) {
+export default function validateSavedTransaction(transaction, config) {
   if (
     (config.scopes.includes("openid") &&
       (typeof transaction.nonce !== "string" || transaction.nonce.length === 0)) ||

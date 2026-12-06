@@ -13,7 +13,7 @@ const allowedAlgorithms = new Set([
   "EdDSA",
 ]);
 
-export function validateCapabilities(metadata) {
+export default function validateCapabilities(metadata) {
   if (
     !Array.isArray(metadata.code_challenge_methods_supported) ||
     !metadata.code_challenge_methods_supported.includes("S256")

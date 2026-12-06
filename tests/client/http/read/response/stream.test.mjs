@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { readResponseStream } from "../../../../../src/client/http/read/response/stream.mjs";
+import readResponseStream from "../../../../../src/client/http/read/response/stream.mjs";
 
 function createReader(chunks, cancel = async () => {}, close = true) {
   const body = new ReadableStream({

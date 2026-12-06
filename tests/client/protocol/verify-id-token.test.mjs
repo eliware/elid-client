@@ -1,7 +1,7 @@
 import { expect, test } from "@jest/globals";
 import { createOidcKeys } from "../../../test-fixtures/create-oidc-keys.mjs";
 import { signIdToken } from "../../../test-fixtures/sign-id-token.mjs";
-import { verifyIdToken } from "../../../src/client/protocol/verify-id-token.mjs";
+import verifyIdToken from "../../../src/client/protocol/verify-id-token.mjs";
 
 const issuer = "https://issuer.example";
 const clientId = "web-app";

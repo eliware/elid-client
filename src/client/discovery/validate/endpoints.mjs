@@ -1,6 +1,6 @@
-import { validateUrl } from "../../options/validate/url.mjs";
+import validateUrl from "../../options/validate/url.mjs";
 
-export function validateEndpoints(metadata) {
+export default function validateEndpoints(metadata) {
   for (const key of ["authorization_endpoint", "token_endpoint", "jwks_uri"]) {
     validateUrl(metadata[key], key, { allowLoopbackHttp: true, allowQuery: true });
   }

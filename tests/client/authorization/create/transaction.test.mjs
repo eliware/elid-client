@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createAuthorizationTransaction } from "../../../../src/client/authorization/create/transaction.mjs";
+import createAuthorizationTransaction from "../../../../src/client/authorization/create/transaction.mjs";
 
 test("creates unique transaction values and copies client settings", () => {
   const config = {

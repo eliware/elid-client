@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { ElidClientError } from "../../errors/client-error.mjs";
-import { createAuthorizationTransaction } from "./transaction.mjs";
+import createAuthorizationTransaction from "./transaction.mjs";
 
-export function createAuthorizationRequest(config, metadata) {
+export default function createAuthorizationRequest(config, metadata) {
   if (
     Array.isArray(metadata.scopes_supported) &&
     config.scopes.some((scope) => !metadata.scopes_supported.includes(scope))

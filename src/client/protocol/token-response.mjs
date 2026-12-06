@@ -1,6 +1,6 @@
 import { ElidClientError } from "../errors/client-error.mjs";
 
-export function validateTokenResponse(response) {
+export default function validateTokenResponse(response) {
   if (typeof response.access_token !== "string" || response.access_token.length === 0) {
     throw new ElidClientError("invalid_token_response", "The issuer returned no access token.");
   }

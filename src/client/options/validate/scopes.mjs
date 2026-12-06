@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateScopes(scopes) {
+export default function validateScopes(scopes) {
   if (
     !Array.isArray(scopes) ||
     scopes.length === 0 ||

@@ -1,8 +1,14 @@
 import { ElidClientError } from "../errors/client-error.mjs";
-import { requestJson } from "../http/request-json.mjs";
-import { createClientAuthentication } from "./create-authentication.mjs";
+import requestJson from "../http/request-json.mjs";
+import createClientAuthentication from "./create-authentication.mjs";
 
-export async function revokeToken(fetchImplementation, config, metadata, token, tokenTypeHint) {
+export default async function revokeToken(
+  fetchImplementation,
+  config,
+  metadata,
+  token,
+  tokenTypeHint,
+) {
   if (typeof metadata.revocation_endpoint !== "string") {
     throw new ElidClientError(
       "unsupported_provider",

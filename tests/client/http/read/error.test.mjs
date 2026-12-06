@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { readError } from "../../../../src/client/http/read/error.mjs";
+import readError from "../../../../src/client/http/read/error.mjs";
 
 function response(body, contentType = "application/json") {
   return {

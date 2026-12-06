@@ -1,7 +1,7 @@
-version: "15.0"
+version: "17.0"
 description: Local requirements for the EliD OAuth and OpenID Connect client library.
 directives:
-  - id: E-1331.0
+  - id: E-1041.0
     dos:
       - Build `@eliware/elid-client` as the shared Node.js client for EliD applications.
       - >-

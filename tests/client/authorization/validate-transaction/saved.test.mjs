@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateSavedTransaction } from "../../../../src/client/authorization/validate-transaction/saved.mjs";
+import validateSavedTransaction from "../../../../src/client/authorization/validate-transaction/saved.mjs";
 
 const config = {
   redirectUri: "https://app.example/callback",

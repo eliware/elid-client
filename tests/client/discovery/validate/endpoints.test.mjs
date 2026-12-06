@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateEndpoints } from "../../../../src/client/discovery/validate/endpoints.mjs";
+import validateEndpoints from "../../../../src/client/discovery/validate/endpoints.mjs";
 
 const issuer = "https://issuer.example";
 const endpoints = (overrides = {}) => ({

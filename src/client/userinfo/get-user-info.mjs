@@ -1,7 +1,7 @@
 import { ElidClientError } from "../errors/client-error.mjs";
-import { requestJson } from "../http/request-json.mjs";
+import requestJson from "../http/request-json.mjs";
 
-export async function getUserInfo(
+export default async function getUserInfo(
   fetchImplementation,
   config,
   metadata,

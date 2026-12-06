@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { expect, jest, test } from "@jest/globals";
 import { createOidcKeys } from "../../test-fixtures/create-oidc-keys.mjs";
 import { signIdToken } from "../../test-fixtures/sign-id-token.mjs";
-import { createEliDClient } from "../../src/client/create-client.mjs";
+import createEliDClient from "../../src/client/create-client.mjs";
 
 const issuer = "https://issuer.example";
 const clientId = "web-app";

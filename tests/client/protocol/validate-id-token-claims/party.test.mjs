@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateIdTokenParty } from "../../../../src/client/protocol/validate-id-token-claims/party.mjs";
+import validateIdTokenParty from "../../../../src/client/protocol/validate-id-token-claims/party.mjs";
 
 test("accepts a single audience or a matching authorized party", () => {
   expect(validateIdTokenParty({ aud: "web-app" }, { clientId: "web-app" })).toBeUndefined();

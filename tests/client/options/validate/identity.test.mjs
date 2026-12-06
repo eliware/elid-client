@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateIdentity } from "../../../../src/client/options/validate/identity.mjs";
+import validateIdentity from "../../../../src/client/options/validate/identity.mjs";
 
 const issuer = "https://issuer.example";
 const identity = { issuer, subject: "user-1" };

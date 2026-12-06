@@ -1,7 +1,7 @@
 import { ElidClientError } from "../../../errors/client-error.mjs";
-import { validateResponseSize } from "./size.mjs";
+import validateResponseSize from "./size.mjs";
 
-export async function readResponseStream(reader) {
+export default async function readResponseStream(reader) {
   const decoder = new TextDecoder();
   const chunks = [];
   let byteLength = 0;

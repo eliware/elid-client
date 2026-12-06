@@ -1,8 +1,8 @@
-import { validateClientSettings } from "./client-settings.mjs";
-import { validateScopes } from "./scopes.mjs";
-import { validateUrl } from "./url.mjs";
+import validateClientSettings from "./client-settings.mjs";
+import validateScopes from "./scopes.mjs";
+import validateUrl from "./url.mjs";
 
-export function validateOptions(options = {}) {
+export default function validateOptions(options = {}) {
   const issuerUrl = validateUrl(options.issuer, "issuer", { allowLoopbackHttp: true });
   validateUrl(options.redirectUri, "redirectUri");
   const settings = validateClientSettings(options);

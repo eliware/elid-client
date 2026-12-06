@@ -1,6 +1,6 @@
 import { expect, jest, test } from "@jest/globals";
 import { ElidClientError } from "../../../src/client/errors/client-error.mjs";
-import { requestJson } from "../../../src/client/http/request-json.mjs";
+import requestJson from "../../../src/client/http/request-json.mjs";
 
 function jsonResponse(value, status = 200) {
   return {

@@ -1,7 +1,7 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
-import { readResponseText } from "./response/text.mjs";
+import readResponseText from "./response/text.mjs";
 
-export async function readOAuthError(response) {
+export default async function readOAuthError(response) {
   const contentType = response.headers?.get?.("content-type") ?? "";
   if (!contentType.toLowerCase().includes("application/json")) return undefined;
   try {

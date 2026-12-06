@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateCapabilities } from "../../../../src/client/discovery/validate/capabilities.mjs";
+import validateCapabilities from "../../../../src/client/discovery/validate/capabilities.mjs";
 
 const capabilities = (overrides = {}) => ({
   code_challenge_methods_supported: ["S256"],

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { createClientAuthentication } from "../../../src/client/protocol/create-authentication.mjs";
+import createClientAuthentication from "../../../src/client/protocol/create-authentication.mjs";
 
 test("uses HTTP Basic when the issuer advertises it", () => {
   const result = createClientAuthentication(

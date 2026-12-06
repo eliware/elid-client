@@ -1,9 +1,9 @@
 import { ElidClientError } from "../errors/client-error.mjs";
-import { readError } from "./read/error.mjs";
-import { readOAuthError } from "./read/oauth-error.mjs";
-import { readResponseText } from "./read/response/text.mjs";
+import readError from "./read/error.mjs";
+import readOAuthError from "./read/oauth-error.mjs";
+import readResponseText from "./read/response/text.mjs";
 
-export async function requestJson(fetchImplementation, url, options = {}) {
+export default async function requestJson(fetchImplementation, url, options = {}) {
   const method = options.method ?? "GET";
   let response;
   try {

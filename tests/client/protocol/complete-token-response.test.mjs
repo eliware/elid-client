@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { createTokenResponseCompleter } from "../../../src/client/protocol/complete-token-response.mjs";
+import createTokenResponseCompleter from "../../../src/client/protocol/complete-token-response.mjs";
 
 const response = { access_token: "access", token_type: "Bearer" };
 const claims = { iss: "https://issuer.example", sub: "user-1", nonce: "nonce" };

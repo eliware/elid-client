@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { expect, test } from "@jest/globals";
-import { createAuthorizationRequest } from "../../../../src/client/authorization/create/request.mjs";
+import createAuthorizationRequest from "../../../../src/client/authorization/create/request.mjs";
 
 const config = {
   clientId: "web-app",

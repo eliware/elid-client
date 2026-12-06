@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateTransactionState } from "../../../../src/client/authorization/validate-transaction/state.mjs";
+import validateTransactionState from "../../../../src/client/authorization/validate-transaction/state.mjs";
 
 const transaction = { state: "saved-state" };
 

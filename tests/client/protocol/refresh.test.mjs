@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { requestRefreshToken } from "../../../src/client/protocol/refresh.mjs";
+import requestRefreshToken from "../../../src/client/protocol/refresh.mjs";
 
 test("refreshes tokens and repeats the configured resource", async () => {
   const fetcher = jest.fn(async (_url, options) => ({

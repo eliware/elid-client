@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateIdentity(identity, issuer) {
+export default function validateIdentity(identity, issuer) {
   if (identity === undefined) return undefined;
   if (
     identity === null ||

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateTokenResponse } from "../../../src/client/protocol/token-response.mjs";
+import validateTokenResponse from "../../../src/client/protocol/token-response.mjs";
 
 test("accepts valid token response fields", () => {
   expect(() =>

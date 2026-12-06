@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { validateMetadata } from "../../../../src/client/discovery/validate/metadata.mjs";
+import validateMetadata from "../../../../src/client/discovery/validate/metadata.mjs";
 
 const issuer = "https://issuer.example";
 const metadata = (overrides = {}) => ({

@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { readResponseFallback } from "../../../../../src/client/http/read/response/fallback.mjs";
+import readResponseFallback from "../../../../../src/client/http/read/response/fallback.mjs";
 
 test("reads text fallback responses", async () => {
   await expect(readResponseFallback({ text: async () => "plain" })).resolves.toBe("plain");

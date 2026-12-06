@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateIdTokenIdentity(
+export default function validateIdTokenIdentity(
   payload,
   { nowSeconds, clockToleranceSeconds, maxIdTokenAgeSeconds },
 ) {

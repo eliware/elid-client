@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { createMetadataLoader } from "../../../../src/client/discovery/create/loader.mjs";
+import createMetadataLoader from "../../../../src/client/discovery/create/loader.mjs";
 
 function metadata(overrides = {}) {
   return {

@@ -1,5 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
-import { revokeToken } from "../../../src/client/protocol/revoke.mjs";
+import revokeToken from "../../../src/client/protocol/revoke.mjs";
 
 function successfulResponse(status = 200) {
   return {

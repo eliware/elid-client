@@ -1,6 +1,6 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
 
-export function validateIdTokenNonce(payload, { nonce, allowMissingNonce = false }) {
+export default function validateIdTokenNonce(payload, { nonce, allowMissingNonce = false }) {
   if ((!allowMissingNonce || payload.nonce !== undefined) && payload.nonce !== nonce) {
     throw new ElidClientError(
       "nonce_mismatch",

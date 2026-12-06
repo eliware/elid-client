@@ -1,18 +1,18 @@
 import { log } from "@eliware/log";
-import { createAuthorizationRequest } from "./authorization/create/request.mjs";
-import { validateTransaction } from "./authorization/validate-transaction.mjs";
+import createAuthorizationRequest from "./authorization/create/request.mjs";
+import validateTransaction from "./authorization/validate-transaction.mjs";
 import { ElidClientError } from "./errors/client-error.mjs";
-import { createMetadataLoader } from "./discovery/create/loader.mjs";
-import { validateOptions } from "./options/validate/options.mjs";
-import { validateIdentity } from "./options/validate/identity.mjs";
-import { createIdTokenVerifier } from "./protocol/id-token-verifier.mjs";
-import { createTokenResponseCompleter } from "./protocol/complete-token-response.mjs";
-import { requestRefreshToken } from "./protocol/refresh.mjs";
-import { revokeToken as sendRevocation } from "./protocol/revoke.mjs";
-import { requestToken } from "./protocol/request.mjs";
-import { getUserInfo as requestUserInfo } from "./userinfo/get-user-info.mjs";
+import createMetadataLoader from "./discovery/create/loader.mjs";
+import validateOptions from "./options/validate/options.mjs";
+import validateIdentity from "./options/validate/identity.mjs";
+import createIdTokenVerifier from "./protocol/id-token-verifier.mjs";
+import createTokenResponseCompleter from "./protocol/complete-token-response.mjs";
+import requestRefreshToken from "./protocol/refresh.mjs";
+import sendRevocation from "./protocol/revoke.mjs";
+import requestToken from "./protocol/request.mjs";
+import requestUserInfo from "./userinfo/get-user-info.mjs";
 
-export function createEliDClient(options = {}) {
+function createEliDClient(options = {}) {
   const config = validateOptions({
     ...options,
     logger: options.logger === undefined ? log : options.logger,
@@ -106,3 +106,5 @@ export function createEliDClient(options = {}) {
     revokeToken,
   });
 }
+
+export default createEliDClient;

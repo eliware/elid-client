@@ -147,3 +147,25 @@ test("rejects an expired token within the configured clock tolerance", async () 
     verifyIdToken(token, validation(keys.publicKey, { clockToleranceSeconds: 5 })),
   ).rejects.toMatchObject({ code: "invalid_id_token" });
 });
+
+test("rejects a token that expired earlier in the current second", async () => {
+  const keys = await createOidcKeys();
+  const expiredAt = now / 1000;
+  const token = await signIdToken(
+    keys.privateKey,
+    { nonce, iat: expiredAt - 1, exp: expiredAt },
+    {
+      issuer,
+      audience: clientId,
+      subject: "user-1",
+      issuedAt: expiredAt - 1,
+      expiresAt: expiredAt,
+    },
+  );
+  await expect(
+    verifyIdToken(
+      token,
+      validation(keys.publicKey, { now: () => now + 500, clockToleranceSeconds: 5 }),
+    ),
+  ).rejects.toMatchObject({ code: "invalid_id_token" });
+});

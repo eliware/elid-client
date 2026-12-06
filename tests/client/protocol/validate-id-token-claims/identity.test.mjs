@@ -9,6 +9,15 @@ test("accepts a current subject and valid token times", () => {
   expect(validateIdTokenIdentity(claims, options)).toBeUndefined();
 });
 
+test("rejects expiration earlier than the current fractional second", () => {
+  expect(() =>
+    validateIdTokenIdentity(
+      { ...claims, exp: nowSeconds },
+      { ...options, nowSeconds: nowSeconds + 0.5 },
+    ),
+  ).toThrow(/identity or time claims/);
+});
+
 test.each([
   [{ ...claims, sub: undefined }],
   [{ ...claims, sub: "" }],

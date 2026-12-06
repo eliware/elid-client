@@ -19,13 +19,15 @@ export default async function verifyIdToken(
   if (typeof token !== "string" || token.length === 0) {
     throw new ElidClientError("invalid_id_token", "The issuer returned no valid ID Token.");
   }
+  const nowMilliseconds = now();
+  const nowSeconds = nowMilliseconds / 1000;
   let payload;
   try {
     ({ payload } = await jwtVerify(token, keyResolver, {
       issuer,
       audience: clientId,
       algorithms,
-      currentDate: new Date(now()),
+      currentDate: new Date(nowMilliseconds),
       clockTolerance: clockToleranceSeconds,
     }));
   } catch {
@@ -37,7 +39,7 @@ export default async function verifyIdToken(
   return validateIdTokenClaims(payload, {
     clientId,
     nonce,
-    nowSeconds: Math.floor(now() / 1000),
+    nowSeconds,
     clockToleranceSeconds,
     maxIdTokenAgeSeconds,
     allowMissingNonce,

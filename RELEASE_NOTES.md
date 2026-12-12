@@ -6,7 +6,7 @@
 
 - Update package metadata with the approved description and keywords.
 - Update runtime dependency `@eliware/common` to 19.0.0.
-- Update development validation to `@eliware/test` 19.0.0.
+- Clarify local loopback HTTP support and identify the methods that return a `TokenSet`.
 
 ## 18.0.0 — 2026-12-11
 

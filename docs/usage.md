@@ -17,7 +17,7 @@ The published package includes source files, guides, examples, specifications, p
 
 Create a separate EliD client registration for each application. Store confidential client secrets in the application's approved secret store. Set the issuer, client ID, exact redirect URI, scopes, and optional resource through application runtime configuration.
 
-Add the exact callback URI to the EliD registration. Use an HTTPS callback in deployed applications. Use a client secret only when EliD registered the application as a confidential client. The library chooses a supported client authentication method from issuer metadata.
+Add the exact callback URI to the EliD registration. The client requires HTTPS for every redirect URI. Use a client secret only when EliD registered the application as a confidential client. The library chooses a supported client authentication method from issuer metadata.
 
 ```js
 import { createEliDClient } from "@eliware/elid-client";
@@ -32,7 +32,7 @@ const client = createEliDClient({
 });
 ```
 
-For a public client, omit `clientSecret`. Use an HTTPS issuer and redirect URI in deployed applications. The client permits an HTTP issuer on loopback for local use.
+For a public client, omit `clientSecret`. Use HTTPS for the issuer and protocol endpoints in deployed applications. For local use, the client permits HTTP issuer and endpoint URLs on loopback hosts.
 
 Include `openid` in the scopes for user sign-in. Omit `openid` for API access without user sign-in. OAuth-only transactions do not contain a nonce, and their token results do not contain ID Token or identity fields.
 

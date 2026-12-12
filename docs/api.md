@@ -53,7 +53,7 @@ const client = createEliDClient({
 
 Debug records describe operation progress and issuer metadata cache state. They omit credentials, tokens, authorization codes, and user claims.
 
-The issuer and protocol endpoints must use HTTPS. The library permits HTTP issuer URLs on loopback hosts for local use. Issuer and callback URLs cannot include query strings or fragments.
+Use HTTPS for the issuer and protocol endpoints in deployed applications. For local use, the client permits HTTP issuer and endpoint URLs on loopback hosts. Redirect URIs must use HTTPS. Issuer and callback URLs cannot include query strings or fragments.
 
 ## Load issuer metadata
 
@@ -107,7 +107,7 @@ tokens.identity; // { issuer, subject }
 
 Do not decode access tokens to identify users or infer audiences. Use the ID Token for sign-in claims. Use application policy to authorize users.
 
-Token methods return a `TokenSet` with these fields:
+Authorization code submission and token refresh each return a `TokenSet` with these fields:
 
 | Field           | Required | Description                                                                                |
 | --------------- | -------- | ------------------------------------------------------------------------------------------ |

@@ -1,5 +1,12 @@
 # Release Notes
 
+## 18.0.0 — 2026-12-11
+
+### Changed
+
+- Update runtime dependencies to `@eliware/common` 18.0.0 and `jose` 6.3.1.
+- Update development validation to `@eliware/test` 18.0.0.
+
 ## 17.0.0 — 2026-12-06
 
 ### Changed

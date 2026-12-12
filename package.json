@@ -1,20 +1,16 @@
 {
   "name": "@eliware/elid-client",
-  "version": "18.0.0",
+  "version": "19.0.0",
   "type": "module",
-  "description": "Node.js server-side OAuth and OpenID Connect client for EliD applications.",
+  "description": "Node.js client library for EliD OAuth 2.1 and OpenID Connect flows, with issuer discovery and token management.",
   "keywords": [
-    "eliware",
-    "oauth2",
-    "oauth2.1",
+    "oauth-2-1",
     "openid-connect",
-    "authentication",
-    "authorization",
     "pkce",
-    "issuer",
-    "identity",
-    "nodejs",
-    "esm"
+    "issuer-discovery",
+    "token-refresh",
+    "token-revocation",
+    "nodejs"
   ],
   "private": false,
   "publishConfig": {
@@ -46,11 +42,11 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^18.0.0",
+    "@eliware/common": "^19.0.0",
     "jose": "^6.3.1"
   },
   "devDependencies": {
-    "@eliware/test": "^18.0.0",
+    "@eliware/test": "^19.0.0",
     "typescript": "^7.0.2"
   },
   "jest": {

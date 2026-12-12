@@ -1,5 +1,13 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-12
+
+### Changed
+
+- Update package metadata with the approved description and keywords.
+- Update runtime dependency `@eliware/common` to 19.0.0.
+- Update development validation to `@eliware/test` 19.0.0.
+
 ## 18.0.0 — 2026-12-11
 
 ### Changed

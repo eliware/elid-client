@@ -2,7 +2,7 @@
 
 ## @eliware/elid-client [![npm](https://img.shields.io/npm/v/@eliware/elid-client)](https://www.npmjs.com/package/@eliware/elid-client) [![License](https://img.shields.io/github/license/eliware/elid-client)](https://github.com/eliware/elid-client/blob/main/LICENSE) [![CI](https://github.com/eliware/elid-client/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/elid-client/actions/workflows/ci.yaml)
 
-Node.js server-side OAuth and OpenID Connect client for EliD applications.
+Node.js client library for EliD OAuth 2.1 and OpenID Connect flows, with issuer discovery and token management.
 
 ## Table of Contents
 

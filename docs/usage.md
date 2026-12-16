@@ -87,7 +87,7 @@ Use your framework's response and session APIs for the example functions. Store 
 
 For OpenID Connect, call `getUserInfo()` with the bearer access token and the subject from the verified ID Token when the issuer advertises a UserInfo endpoint. Keep the initial authentication nonce in server-side session state if you will refresh tokens. Pass it to `refreshTokens()` when the client uses the `openid` scope. A refreshed ID Token can omit `nonce`. If it contains `nonce`, the client checks that it matches the initial value.
 
-Pass the saved `identity` to `refreshTokens()` too. The refreshed result keeps it when EliD omits an ID Token. The client replaces it with the newly verified identity when EliD returns an ID Token.
+Pass the saved `identity` to `refreshTokens()` too. The refreshed result keeps it when EliD omits an ID Token. If EliD returns an ID Token, the client rejects a subject that differs from the saved identity.
 
 OAuth-only clients can refresh without a nonce. Save replacement tokens atomically. The refresh result can omit an ID Token. Keep the prior verified identity when that happens. Call `revokeToken()` when the application ends its session or stops using a token.
 

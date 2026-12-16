@@ -6,6 +6,10 @@
 
 - Update runtime dependency `@eliware/common` to 19.2.0.
 
+### Fixed
+
+- Reject refreshed ID Tokens when the subject differs from the supplied prior identity.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed

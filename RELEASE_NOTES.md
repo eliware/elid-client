@@ -1,5 +1,11 @@
 # Release Notes
 
+## 19.2.0 — 2026-12-16
+
+### Changed
+
+- Update runtime dependency `@eliware/common` to 19.2.0.
+
 ## 19.0.0 — 2026-12-12
 
 ### Changed

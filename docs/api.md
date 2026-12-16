@@ -150,7 +150,7 @@ If issuer metadata lists `grant_types_supported`, the list must include `refresh
 
 For OpenID Connect clients, pass the initial authentication nonce. A refreshed ID Token can omit `nonce`. If it contains `nonce`, the client requires a match with the initial value. The client verifies its signature and claims.
 
-Pass the prior verified `identity` when refreshing. If EliD omits an ID Token, the result carries that identity forward. If EliD returns an ID Token, the client returns the newly verified identity. The supplied identity issuer must match the configured issuer.
+Pass the prior verified `identity` when refreshing. If EliD omits an ID Token, the result carries that identity forward. If EliD returns an ID Token, the client checks its subject against the supplied identity. The supplied identity issuer must match the configured issuer.
 
 OAuth-only clients can refresh without a nonce.
 

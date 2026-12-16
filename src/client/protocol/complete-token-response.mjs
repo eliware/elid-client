@@ -30,6 +30,9 @@ export default function createTokenResponseCompleter(config, verifyClaims) {
     }
     if (!tokens.idToken) return priorIdentity ? { ...tokens, identity: priorIdentity } : tokens;
     const idTokenClaims = await verifyClaims(tokens.idToken, nonce, metadata, allowMissingNonce);
+    if (priorIdentity && idTokenClaims.sub !== priorIdentity.subject) {
+      throw new ElidClientError("invalid_id_token", "Refreshed ID Token subject does not match.");
+    }
     return {
       ...tokens,
       idTokenClaims,

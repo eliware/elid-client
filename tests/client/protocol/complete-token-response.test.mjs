@@ -56,3 +56,16 @@ test("verifies returned ID Tokens and builds identity fields", async () => {
     true,
   );
 });
+
+test("rejects a refreshed ID Token for a different subject", async () => {
+  const complete = createTokenResponseCompleter(
+    { scopes: ["openid"] },
+    jest.fn(async () => claims),
+  );
+  await expect(
+    complete({ ...response, id_token: "signed-id-token" }, "nonce", {}, false, true, {
+      issuer: claims.iss,
+      subject: "another-user",
+    }),
+  ).rejects.toMatchObject({ code: "invalid_id_token" });
+});

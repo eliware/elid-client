@@ -122,6 +122,8 @@ Authorization code submission and token refresh each return a `TokenSet` with th
 
 OAuth-only results omit `idToken`, `idTokenClaims`, and `identity`.
 
+The client rejects empty token values with `invalid_token_response`. An issuer can omit an optional token field.
+
 ## Read UserInfo
 
 ```js

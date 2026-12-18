@@ -6,6 +6,10 @@
 
 - Update runtime dependency `@eliware/common` to 20.1.0.
 
+### Fixed
+
+- Reject empty ID Tokens and refresh tokens in provider responses.
+
 ## 19.2.0 — 2026-12-16
 
 ### Changed

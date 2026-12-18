@@ -10,13 +10,19 @@ export default function validateTokenResponse(response) {
       "The issuer returned an unsupported token type.",
     );
   }
-  if (response.refresh_token !== undefined && typeof response.refresh_token !== "string") {
+  if (
+    response.refresh_token !== undefined &&
+    (typeof response.refresh_token !== "string" || response.refresh_token.length === 0)
+  ) {
     throw new ElidClientError(
       "invalid_token_response",
       "The issuer returned an invalid refresh token.",
     );
   }
-  if (response.id_token !== undefined && typeof response.id_token !== "string") {
+  if (
+    response.id_token !== undefined &&
+    (typeof response.id_token !== "string" || response.id_token.length === 0)
+  ) {
     throw new ElidClientError("invalid_token_response", "The issuer returned an invalid ID Token.");
   }
   if (

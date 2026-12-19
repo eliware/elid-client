@@ -1,5 +1,11 @@
 # Release Notes
 
+## 21.0.0 — 2026-12-19
+
+### Changed
+
+- Update runtime dependency `@eliware/common` to 21.0.0.
+
 ## 20.1.0 — 2026-12-17
 
 ### Changed

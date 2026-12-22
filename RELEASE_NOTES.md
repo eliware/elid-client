@@ -6,6 +6,7 @@
 
 - Update runtime dependency `@eliware/common` to 25.0.0.
 - Update development validation to `@eliware/test` 25.0.0.
+- Remove the validation-only Dev deployment from the Knit workflow.
 
 ## 24.0.0 — 2026-12-20
 

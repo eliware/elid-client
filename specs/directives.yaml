@@ -1,4 +1,4 @@
-version: "24.0"
+version: "25.0"
 description: Local requirements for the EliD OAuth and OpenID Connect client library.
 directives:
   - id: E-1041.0

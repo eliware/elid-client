@@ -64,6 +64,10 @@ console.log(metadata.issuer);
 
 The client loads OpenID Connect discovery metadata from the configured issuer. It rejects an issuer mismatch, unsafe endpoint URL, or missing PKCE S256 support. It caches validated metadata and uses the advertised endpoints.
 
+Set `metadataCacheMs` to `0` to disable metadata caching. The client rejects HTTP redirects for provider requests. It retries a GET once when the provider returns HTTP 502, 503, or 504. It does not retry token or revocation requests.
+
+When you create an authorization request, the client checks the configured scopes against `scopes_supported` if the issuer lists it. If you set `resource`, the issuer must advertise `resource_parameter_supported` as `true`.
+
 The client verifies ID Tokens with issuer JWKS. It rejects a token when `exp` is at or before the current time. Clock tolerance does not extend expiration. The JOSE verifier caches signing keys and refreshes them when the issuer changes signing keys.
 
 `discover()` returns the validated metadata object. Its endpoint properties use standard names such as `authorization_endpoint`, `token_endpoint`, `userinfo_endpoint`, `jwks_uri`, and `revocation_endpoint`. The returned object is a copy. Do not modify it to change client behavior.
@@ -135,14 +139,13 @@ The method sends the access token to the discovered UserInfo endpoint. It checks
 ## Refresh and revoke tokens
 
 ```js
-const nextTokens = await client.refreshTokens({
-  refreshToken: tokens.refreshToken,
-  nonce: transaction.nonce,
-  identity: tokens.identity,
-});
-
-if (nextTokens.refreshToken) {
-  await client.revokeToken(nextTokens.refreshToken, "refresh_token");
+if (tokens.refreshToken) {
+  const nextTokens = await client.refreshTokens({
+    refreshToken: tokens.refreshToken,
+    nonce: transaction.nonce,
+    identity: tokens.identity,
+  });
+  await applicationSessionStore.saveTokens(sessionId, nextTokens);
 }
 ```
 
@@ -158,7 +161,13 @@ OAuth-only clients can refresh without a nonce.
 
 The response may omit an ID Token or refresh token. Keep the prior verified identity when the response omits an ID Token. Keep the submitted refresh token when the response omits a replacement. Save token updates atomically because EliD may replace refresh tokens and reject replay.
 
-The revoke method uses the discovered `revocation_endpoint`. The optional hint accepts `access_token` or `refresh_token`. The client does not provide token introspection because resource servers own that operation.
+Call `revokeToken()` when the application no longer needs a token. The method uses the discovered `revocation_endpoint`. The optional hint accepts `access_token` or `refresh_token`. The client reports `unsupported_provider` when the issuer does not advertise the endpoint.
+
+```js
+await client.revokeToken(tokens.accessToken, "access_token");
+```
+
+The client does not provide token introspection because resource servers own that operation.
 
 ## Errors
 
@@ -166,18 +175,23 @@ The client throws `ElidClientError` with a stable `code` and a safe message. It 
 
 Common error codes include:
 
-| Code                                        | Meaning                                                          |
-| ------------------------------------------- | ---------------------------------------------------------------- |
-| `authorization_error`                       | The user or issuer declined the authorization request.           |
-| `invalid_configuration`                     | A client option is missing or invalid.                           |
-| `invalid_transaction` or `state_mismatch`   | The saved one-time transaction does not match the callback.      |
-| `issuer_mismatch` or `unsupported_provider` | Issuer metadata does not match or omits needed protocol support. |
-| `invalid_id_token` or `nonce_mismatch`      | An ID Token failed signature, claim, time, or nonce validation.  |
-| `invalid_token_response`                    | A token response is missing required data or has invalid values. |
-| `oauth_error`                               | EliD returned an OAuth error. Check `oauthCode` and `status`.    |
-| `request_timeout` or `network_error`        | A request timed out or could not contact EliD.                   |
-| `http_error` or `invalid_response`          | EliD rejected the request or returned an invalid response.       |
+| Code                                          | Meaning                                                          |
+| --------------------------------------------- | ---------------------------------------------------------------- |
+| `authorization_error`                         | The user or issuer declined the authorization request.           |
+| `invalid_configuration`                       | A client option is missing or invalid.                           |
+| `invalid_transaction` or `state_mismatch`     | The saved transaction does not match the callback.               |
+| `issuer_mismatch` or `unsupported_provider`   | Issuer metadata does not match or omits needed protocol support. |
+| `invalid_id_token` or `nonce_mismatch`        | An ID Token failed signature, claim, time, or nonce validation.  |
+| `invalid_token_response`                      | A token response lacks required data or contains invalid values. |
+| `oauth_error`                                 | EliD returned an OAuth error. Check `oauthCode` and `status`.    |
+| `request_timeout` or `network_error`          | A request timed out or could not contact EliD.                   |
+| `http_error` or `invalid_response`            | EliD rejected the request or returned an invalid response.       |
+| `invalid_argument`                            | A method received a missing or invalid argument.                 |
+| `invalid_userinfo`                            | UserInfo did not contain the expected subject.                   |
+| `unsupported_scope` or `unsupported_resource` | The issuer does not advertise the requested scope or resource.   |
+| `client_secret_required`                      | The issuer requires a client secret.                             |
+| `unsupported_client_authentication`           | The issuer does not support the configured client secret.        |
 
-Other codes can report invalid method arguments or UserInfo subject mismatches. Process errors by `code`, and use `oauthCode` only for provider-specific details. Do not show raw error messages to end users.
+Process errors by `code`. Use `oauthCode` only for provider-specific details. Do not show raw error messages to end users.
 
 Do not log authorization codes, tokens, client secrets, transaction verifiers, or user input.

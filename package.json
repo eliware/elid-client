@@ -1,6 +1,6 @@
 {
   "name": "@eliware/elid-client",
-  "version": "25.0.0",
+  "version": "25.0.1",
   "type": "module",
   "description": "Node.js client library for EliD OAuth 2.1 and OpenID Connect flows, with issuer discovery and token management.",
   "keywords": [
@@ -42,7 +42,7 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^25.0.0",
+    "@eliware/common": "^25.0.1",
     "jose": "^6.3.1"
   },
   "devDependencies": {

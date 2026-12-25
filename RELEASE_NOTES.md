@@ -1,5 +1,12 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- Update runtime dependency `@eliware/common` to 26.0.0.
+- Update development validation to `@eliware/test` 26.0.0.
+
 ## 25.0.1 — 2026-12-23
 
 ### Changed

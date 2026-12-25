@@ -1,6 +1,6 @@
 # Documentation
 
-Use these guides to install, configure, and use the EliD OAuth and OpenID Connect client.
+Use these guides to install, configure, and use the elid OAuth and OpenID Connect client.
 
 ## Start here
 

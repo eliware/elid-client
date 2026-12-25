@@ -15,9 +15,9 @@ The published package includes source files, guides, examples, specifications, p
 
 ## Configure a client
 
-Create a separate EliD client registration for each application. Store confidential client secrets in the application's approved secret store. Set the issuer, client ID, exact redirect URI, scopes, and optional resource through application runtime configuration.
+Create a separate elid client registration for each application. Store confidential client secrets in the application's approved secret store. Set the issuer, client ID, exact redirect URI, scopes, and optional resource through application runtime configuration.
 
-Add the exact callback URI to the EliD registration. The client requires HTTPS for every redirect URI. Use a client secret only when EliD registered the application as a confidential client. The library chooses a supported client authentication method from issuer metadata.
+Add the exact callback URI to the elid registration. The client requires HTTPS for every redirect URI. Use a client secret only when elid registered the application as a confidential client. The library chooses a supported client authentication method from issuer metadata.
 
 ```js
 import { createEliDClient } from "@eliware/elid-client";
@@ -36,7 +36,7 @@ For a public client, omit `clientSecret`. Use HTTPS for the issuer and protocol 
 
 Include `openid` in the scopes for user sign-in. Omit `openid` for API access without user sign-in. OAuth-only transactions do not contain a nonce, and their token results do not contain ID Token or identity fields.
 
-Set `ELID_SCOPES` to one or more space-separated scopes. Do not include an empty value. Set `ELID_RESOURCE` only when the API needs a resource indicator and EliD advertises support for it. The issuer must support Authorization Code and PKCE S256.
+Set `ELID_SCOPES` to one or more space-separated scopes. Do not include an empty value. Set `ELID_RESOURCE` only when the API needs a resource indicator and elid advertises support for it. The issuer must support Authorization Code and PKCE S256.
 Set `NODE_EXTRA_CA_CERTS` before Node.js starts when a local test issuer uses a private CA certificate.
 
 | Environment variable  | Required | Default | Example                                  |
@@ -87,7 +87,7 @@ Use your framework's response and session APIs for the example functions. Store 
 
 For OpenID Connect, call `getUserInfo()` with the bearer access token and the subject from the verified ID Token when the issuer advertises a UserInfo endpoint. Keep the initial authentication nonce in server-side session state if you will refresh tokens. Pass it to `refreshTokens()` when the client uses the `openid` scope. A refreshed ID Token can omit `nonce`. If it contains `nonce`, the client checks that it matches the initial value.
 
-Pass the saved `identity` to `refreshTokens()` too. The refreshed result keeps it when EliD omits an ID Token. If EliD returns an ID Token, the client rejects a subject that differs from the saved identity.
+Pass the saved `identity` to `refreshTokens()` too. The refreshed result keeps it when elid omits an ID Token. If elid returns an ID Token, the client rejects a subject that differs from the saved identity.
 
 OAuth-only clients can refresh without a nonce. Save replacement tokens atomically. The refresh result can omit an ID Token. Keep the prior verified identity when that happens. Call `revokeToken()` when the application ends its session or stops using a token.
 

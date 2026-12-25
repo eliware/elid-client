@@ -21,12 +21,12 @@ const client = createEliDClient({
 
 | Option                  | Required | Description                                                                                                                                                                                        |
 | ----------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `issuer`                | Yes      | The exact issuer URL from EliD discovery.                                                                                                                                                          |
+| `issuer`                | Yes      | The exact issuer URL from elid discovery.                                                                                                                                                          |
 | `clientId`              | Yes      | The client ID registered for this application.                                                                                                                                                     |
 | `clientSecret`          | No       | The secret for a confidential client. Keep it on the server.                                                                                                                                       |
 | `redirectUri`           | Yes      | The exact registered HTTPS callback URI without a query or fragment.                                                                                                                               |
 | `scopes`                | Yes      | Unique OAuth scope values. Include `openid` for user sign-in.                                                                                                                                      |
-| `resource`              | No       | The API resource identifier. EliD must advertise resource indicator support.                                                                                                                       |
+| `resource`              | No       | The API resource identifier. elid must advertise resource indicator support.                                                                                                                       |
 | `timeoutMs`             | No       | The request timeout in milliseconds. The default is `5000`.                                                                                                                                        |
 | `metadataCacheMs`       | No       | The issuer metadata cache period in milliseconds. The default is `300000`.                                                                                                                         |
 | `clockToleranceSeconds` | No       | The allowed time difference between the current time and ID Token `iat`. The same limit applies to future issue times. The client does not extend ID Token expiration. The default is `5` seconds. |
@@ -149,17 +149,17 @@ if (tokens.refreshToken) {
 }
 ```
 
-The refresh method repeats the configured resource value. Use a replacement refresh token when EliD returns one. Keep the submitted refresh token when the response omits a replacement.
+The refresh method repeats the configured resource value. Use a replacement refresh token when elid returns one. Keep the submitted refresh token when the response omits a replacement.
 
 If issuer metadata lists `grant_types_supported`, the list must include `refresh_token` for refresh calls. The client rejects refresh when metadata lists only other grants. When issuer metadata omits this optional field, the client attempts the refresh request.
 
 For OpenID Connect clients, pass the initial authentication nonce. A refreshed ID Token can omit `nonce`. If it contains `nonce`, the client requires a match with the initial value. The client verifies its signature and claims.
 
-Pass the prior verified `identity` when refreshing. If EliD omits an ID Token, the result carries that identity forward. If EliD returns an ID Token, the client checks its subject against the supplied identity. The supplied identity issuer must match the configured issuer.
+Pass the prior verified `identity` when refreshing. If elid omits an ID Token, the result carries that identity forward. If elid returns an ID Token, the client checks its subject against the supplied identity. The supplied identity issuer must match the configured issuer.
 
 OAuth-only clients can refresh without a nonce.
 
-The response may omit an ID Token or refresh token. Keep the prior verified identity when the response omits an ID Token. Keep the submitted refresh token when the response omits a replacement. Save token updates atomically because EliD may replace refresh tokens and reject replay.
+The response may omit an ID Token or refresh token. Keep the prior verified identity when the response omits an ID Token. Keep the submitted refresh token when the response omits a replacement. Save token updates atomically because elid may replace refresh tokens and reject replay.
 
 Call `revokeToken()` when the application no longer needs a token. The method uses the discovered `revocation_endpoint`. The optional hint accepts `access_token` or `refresh_token`. The client reports `unsupported_provider` when the issuer does not advertise the endpoint.
 
@@ -183,9 +183,9 @@ Common error codes include:
 | `issuer_mismatch` or `unsupported_provider`   | Issuer metadata does not match or omits needed protocol support. |
 | `invalid_id_token` or `nonce_mismatch`        | An ID Token failed signature, claim, time, or nonce validation.  |
 | `invalid_token_response`                      | A token response lacks required data or contains invalid values. |
-| `oauth_error`                                 | EliD returned an OAuth error. Check `oauthCode` and `status`.    |
-| `request_timeout` or `network_error`          | A request timed out or could not contact EliD.                   |
-| `http_error` or `invalid_response`            | EliD rejected the request or returned an invalid response.       |
+| `oauth_error`                                 | elid returned an OAuth error. Check `oauthCode` and `status`.    |
+| `request_timeout` or `network_error`          | A request timed out or could not contact elid.                   |
+| `http_error` or `invalid_response`            | elid rejected the request or returned an invalid response.       |
 | `invalid_argument`                            | A method received a missing or invalid argument.                 |
 | `invalid_userinfo`                            | UserInfo did not contain the expected subject.                   |
 | `unsupported_scope` or `unsupported_resource` | The issuer does not advertise the requested scope or resource.   |

@@ -6,6 +6,7 @@
 
 - Update runtime dependency `@eliware/common` to 26.0.0.
 - Update development validation to `@eliware/test` 26.0.0.
+- Use lowercase `elid` in project prose and package metadata.
 
 ## 25.0.1 — 2026-12-23
 
@@ -106,4 +107,4 @@
 
 ### Added
 
-Initial baseline for the EliD server-side OAuth and OpenID Connect client package.
+Initial baseline for the elid server-side OAuth and OpenID Connect client package.

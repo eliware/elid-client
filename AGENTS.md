@@ -2,7 +2,7 @@
 
 ## Project
 
-Repository: `eliware/elid-client`. Purpose: provide a Node.js server-side OAuth and OpenID Connect client for EliD applications.
+Repository: `eliware/elid-client`. Purpose: provide a Node.js server-side OAuth and OpenID Connect client for elid applications.
 
 ## Scope and boundaries
 

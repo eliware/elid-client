@@ -224,9 +224,6 @@ test("exchanges OAuth-only codes without a nonce or ID Token", async () => {
     expiresIn: 600,
     scope: "funnel:read",
   });
-  await expect(client.getUserInfo(tokens.accessToken, "user-1")).rejects.toMatchObject({
-    code: "unsupported_provider",
-  });
   await expect(client.refreshTokens({ refreshToken: "api-refresh" })).resolves.toMatchObject({
     accessToken: "opaque-api-token",
   });

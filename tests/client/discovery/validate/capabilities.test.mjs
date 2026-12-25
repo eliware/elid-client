@@ -10,10 +10,8 @@ const capabilities = (overrides = {}) => ({
   ...overrides,
 });
 
-test("keeps supported signing algorithms and freezes scope metadata", () => {
+test("freezes scope metadata", () => {
   const result = validateCapabilities(capabilities());
-  expect(result.id_token_signing_alg_values_supported).toEqual(["RS256"]);
-  expect(Object.isFrozen(result.id_token_signing_alg_values_supported)).toBe(true);
   expect(Object.isFrozen(result.scopes_supported)).toBe(true);
 });
 
@@ -36,8 +34,6 @@ test.each([
   [{ grant_types_supported: "authorization_code" }],
   [{ response_types_supported: ["token"] }],
   [{ response_types_supported: 1 }],
-  [{ id_token_signing_alg_values_supported: ["none", "HS256"] }],
-  [{ id_token_signing_alg_values_supported: undefined }],
   [{ scopes_supported: ["openid", 7] }],
   [{ scopes_supported: ["openid", "openid"] }],
   [{ scopes_supported: "openid profile" }],

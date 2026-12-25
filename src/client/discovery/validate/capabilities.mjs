@@ -1,17 +1,5 @@
 import { ElidClientError } from "../../errors/client-error.mjs";
-
-const allowedAlgorithms = new Set([
-  "RS256",
-  "RS384",
-  "RS512",
-  "PS256",
-  "PS384",
-  "PS512",
-  "ES256",
-  "ES384",
-  "ES512",
-  "EdDSA",
-]);
+import validateAlgorithms from "./algorithms.mjs";
 
 export default function validateCapabilities(metadata) {
   if (
@@ -40,16 +28,6 @@ export default function validateCapabilities(metadata) {
       "The issuer does not support code responses.",
     );
   }
-  const algorithms = metadata.id_token_signing_alg_values_supported;
-  if (
-    !Array.isArray(algorithms) ||
-    !algorithms.some((algorithm) => allowedAlgorithms.has(algorithm))
-  ) {
-    throw new ElidClientError(
-      "unsupported_provider",
-      "The issuer has no supported ID Token signing algorithm.",
-    );
-  }
   if (
     metadata.scopes_supported !== undefined &&
     (!Array.isArray(metadata.scopes_supported) ||
@@ -62,8 +40,8 @@ export default function validateCapabilities(metadata) {
     );
   }
   return {
-    id_token_signing_alg_values_supported: Object.freeze(
-      algorithms.filter((algorithm) => allowedAlgorithms.has(algorithm)),
+    id_token_signing_alg_values_supported: validateAlgorithms(
+      metadata.id_token_signing_alg_values_supported,
     ),
     ...(metadata.scopes_supported && {
       scopes_supported: Object.freeze([...metadata.scopes_supported]),

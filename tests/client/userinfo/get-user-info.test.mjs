@@ -1,4 +1,5 @@
 import { expect, jest, test } from "@jest/globals";
+import createEliDClient from "../../../src/client/create-client.mjs";
 import getUserInfo from "../../../src/client/userinfo/get-user-info.mjs";
 
 test("sends an opaque access token to the discovered UserInfo endpoint", async () => {
@@ -81,4 +82,20 @@ test("rejects a UserInfo subject that does not match the verified ID Token", asy
       "user-1",
     ),
   ).rejects.toMatchObject({ code: "invalid_userinfo" });
+});
+
+test("rejects UserInfo when the public client uses OAuth-only scopes", async () => {
+  const fetcher = jest.fn();
+  const client = createEliDClient({
+    issuer: "https://issuer.example",
+    clientId: "public",
+    redirectUri: "https://app.example/callback",
+    scopes: ["funnel:read"],
+    fetch: fetcher,
+    logger: { info: () => {} },
+  });
+  await expect(client.getUserInfo("access-token", "user-1")).rejects.toMatchObject({
+    code: "unsupported_provider",
+  });
+  expect(fetcher).not.toHaveBeenCalled();
 });

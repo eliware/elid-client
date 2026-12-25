@@ -103,3 +103,27 @@ test("shares concurrent metadata requests", async () => {
     operation: "discoverIssuer",
   });
 });
+
+test("allows HTTP loopback endpoints only for a loopback HTTP issuer", async () => {
+  const issuer = "http://localhost:3000";
+  const loopbackMetadata = metadata({
+    issuer,
+    authorization_endpoint: `${issuer}/authorize`,
+    token_endpoint: `${issuer}/token`,
+    userinfo_endpoint: `${issuer}/userinfo`,
+    revocation_endpoint: `${issuer}/revoke`,
+    jwks_uri: `${issuer}/jwks`,
+  });
+  const loadLocal = createMetadataLoader(
+    config(async () => jsonResponse(loopbackMetadata), {
+      issuer,
+      issuerUrl: new URL(issuer),
+    }),
+  );
+  await expect(loadLocal()).resolves.toMatchObject({ issuer });
+
+  const loadRemote = createMetadataLoader(
+    config(async () => jsonResponse(metadata({ token_endpoint: "http://localhost:3000/token" }))),
+  );
+  await expect(loadRemote()).rejects.toMatchObject({ code: "invalid_configuration" });
+});

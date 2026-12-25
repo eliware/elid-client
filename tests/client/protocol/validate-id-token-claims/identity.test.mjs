@@ -9,6 +9,15 @@ test("accepts a current subject and valid token times", () => {
   expect(validateIdTokenIdentity(claims, options)).toBeUndefined();
 });
 
+test("accepts an issue time within clock tolerance", () => {
+  expect(() =>
+    validateIdTokenIdentity(
+      { ...claims, iat: nowSeconds + options.clockToleranceSeconds },
+      options,
+    ),
+  ).not.toThrow();
+});
+
 test("rejects expiration earlier than the current fractional second", () => {
   expect(() =>
     validateIdTokenIdentity(

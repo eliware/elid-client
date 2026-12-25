@@ -18,6 +18,18 @@ test("accepts required endpoints and omits optional endpoints", () => {
   ).not.toThrow();
 });
 
+test("allows HTTP loopback endpoints only when the issuer is local", () => {
+  const local = {
+    authorization_endpoint: "http://127.0.0.1:3000/authorize",
+    token_endpoint: "http://127.0.0.1:3000/token",
+    jwks_uri: "http://127.0.0.1:3000/jwks",
+    userinfo_endpoint: "http://127.0.0.1:3000/userinfo",
+    revocation_endpoint: "http://127.0.0.1:3000/revoke",
+  };
+  expect(() => validateEndpoints(local)).toThrow("authorization_endpoint must use HTTPS.");
+  expect(() => validateEndpoints(local, { allowLoopbackHttp: true })).not.toThrow();
+});
+
 test.each([
   [{ authorization_endpoint: "https://@issuer.example/authorize" }],
   [{ token_endpoint: "http://attacker.example/token" }],

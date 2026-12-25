@@ -21,7 +21,9 @@ export default function createMetadataLoader(config) {
       const metadata = await requestJson(config.fetch, createDiscoveryUrl(config.issuerUrl), {
         timeoutMs: config.timeoutMs,
       });
-      cache = validateMetadata(metadata, config.issuer);
+      cache = validateMetadata(metadata, config.issuer, {
+        allowLoopbackHttp: config.issuerUrl.protocol === "http:",
+      });
       expiresAt = config.now() + config.metadataCacheMs;
       config.logger?.info("Issuer metadata loaded", { operation: "discoverIssuer" });
       return cache;

@@ -31,3 +31,9 @@ test("validates an OAuth-only transaction without a nonce", () => {
     ),
   ).toEqual({ code: "code-value", transaction: oauthTransaction });
 });
+
+test("reports an authorization denial before validating the transaction state", () => {
+  expect(() =>
+    validateTransaction({ error: "access_denied", state: "state-value" }, config),
+  ).toThrow(expect.objectContaining({ code: "authorization_error", oauthCode: "access_denied" }));
+});

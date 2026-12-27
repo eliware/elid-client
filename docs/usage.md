@@ -32,7 +32,7 @@ const client = createEliDClient({
 });
 ```
 
-For a public client, omit `clientSecret`. Use HTTPS for the issuer and protocol endpoints in deployed applications. For local use, the client permits HTTP issuer and endpoint URLs on loopback hosts.
+For a public client, omit `clientSecret`. Use HTTPS for deployed issuer and protocol endpoints. For local use, the client permits HTTP on loopback hosts. This includes IPv4-mapped IPv6 loopback addresses.
 
 Include `openid` in the scopes for user sign-in. Omit `openid` for API access without user sign-in. OAuth-only transactions do not contain a nonce, and their token results do not contain ID Token or identity fields.
 

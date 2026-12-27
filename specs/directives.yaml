@@ -20,6 +20,7 @@ directives:
       - >-
         Allow OAuth-only scope sets without `openid` for API access without user sign-in.
       - Follow the OAuth 2.1 Internet-Draft while it remains a draft.
+      - Accept IPv4-mapped IPv6 loopback addresses for local HTTP issuer and endpoint URLs.
       - Use Authorization Code with PKCE S256 for interactive sign-in.
       - Create one-time state, nonce, and PKCE verifier values for OpenID Connect transactions.
       - Create one-time state and a PKCE verifier for OAuth-only transactions.
@@ -33,8 +34,8 @@ directives:
       - Cache metadata and signing keys safely, and support rotated JWKS keys.
       - Verify ID Token signatures with issuer JWKS and supported algorithms.
       - >-
-        Validate ID Token issuer, audience, `azp` when required, expiration, issue time, and
-        nonce when configured scopes include `openid`.
+        Validate ID Token issuer, audience, and `azp` when required. Require integer expiration,
+        integer issue time, and nonce when configured scopes include `openid`.
       - >-
         Reject ID Tokens when expiration is at or before the current time. Do not apply clock
         tolerance to expiration.

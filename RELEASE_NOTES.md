@@ -5,6 +5,9 @@
 ### Changed
 
 - Update `@eliware/common` and `@eliware/test` to 27.0.0.
+- Report authorization denial callbacks as `authorization_error` before transaction checks.
+- Accept IPv4-mapped IPv6 loopback URLs for local HTTP development.
+- Reject ID Tokens with fractional `iat` or `exp` claims.
 
 ## 26.0.0 — 2026-12-25
 

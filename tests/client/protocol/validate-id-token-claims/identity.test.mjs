@@ -9,6 +9,13 @@ test("accepts a current subject and valid token times", () => {
   expect(validateIdTokenIdentity(claims, options)).toBeUndefined();
 });
 
+test.each([
+  { ...claims, iat: nowSeconds + 0.5 },
+  { ...claims, exp: nowSeconds + 300.5 },
+])("rejects fractional NumericDate claims", (payload) => {
+  expect(() => validateIdTokenIdentity(payload, options)).toThrow(/identity or time claims/);
+});
+
 test("accepts an issue time within clock tolerance", () => {
   expect(() =>
     validateIdTokenIdentity(

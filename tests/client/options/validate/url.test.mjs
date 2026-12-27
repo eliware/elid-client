@@ -11,6 +11,9 @@ test("allows HTTP only for loopback development URLs", () => {
   expect(validateUrl("http://localhost:8080", "issuer", { allowLoopbackHttp: true }).protocol).toBe(
     "http:",
   );
+  expect(
+    validateUrl("http://[::ffff:127.0.0.1]:8080", "issuer", { allowLoopbackHttp: true }).protocol,
+  ).toBe("http:");
   expect(() => validateUrl("http://issuer.example", "issuer", { allowLoopbackHttp: true })).toThrow(
     "issuer must use HTTPS",
   );

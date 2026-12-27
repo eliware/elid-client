@@ -13,7 +13,9 @@ export default function validateUrl(
   } catch {
     throw new ElidClientError("invalid_configuration", `${name} must be an absolute URL.`);
   }
-  const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+  const loopback =
+    ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) ||
+    /^\[::ffff:(?:7f00:[\da-f]{1,4}|7f00:0?0?0?1)\]$/iu.test(url.hostname);
   if (url.protocol !== "https:" && !(allowLoopbackHttp && loopback && url.protocol === "http:")) {
     throw new ElidClientError("invalid_configuration", `${name} must use HTTPS.`);
   }

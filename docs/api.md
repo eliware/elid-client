@@ -24,7 +24,7 @@ const client = createEliDClient({
 | `issuer`                | Yes      | The exact issuer URL from elid discovery.                                                                                                                                                          |
 | `clientId`              | Yes      | The client ID registered for this application.                                                                                                                                                     |
 | `clientSecret`          | No       | The secret for a confidential client. Keep it on the server.                                                                                                                                       |
-| `redirectUri`           | Yes      | The exact registered HTTPS callback URI without a query or fragment.                                                                                                                               |
+| `redirectUri`           | Yes      | The exact registered callback URI without a query or fragment.                                                                                                                                     |
 | `scopes`                | Yes      | Unique OAuth scope values. Include `openid` for user sign-in.                                                                                                                                      |
 | `resource`              | No       | The API resource identifier. elid must advertise resource indicator support.                                                                                                                       |
 | `timeoutMs`             | No       | The request timeout in milliseconds. The default is `5000`.                                                                                                                                        |
@@ -53,7 +53,7 @@ const client = createEliDClient({
 
 Debug records describe operation progress and issuer metadata cache state. They omit credentials, tokens, authorization codes, and user claims.
 
-Use HTTPS for the issuer and protocol endpoints in deployed applications. For local use, the client permits HTTP issuer and endpoint URLs on loopback hosts. Redirect URIs must use HTTPS. Issuer and callback URLs cannot include query strings or fragments.
+Use HTTPS for the issuer and protocol endpoints in deployed applications. For local use, the client permits HTTP issuer and endpoint URLs on loopback hosts. Use HTTPS for callbacks except on `localhost` and `127.0.0.1`, where HTTP also works. Use the exact port and path from the client registration. Issuer and callback URLs cannot include query strings or fragments.
 
 ## Load issuer metadata
 

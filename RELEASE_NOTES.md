@@ -1,5 +1,13 @@
 # Release Notes
 
+## 27.0.2 — 2026-12-31
+
+### Fixed
+
+- Allow HTTP callbacks on `localhost` and `127.0.0.1`. Keep HTTPS for other hosts.
+- Update the test dependency `glob` to `15.0.20`.
+- Update `node-releases` to `2.0.72`.
+
 ## 27.0.1 — 2026-12-31
 
 ### Added

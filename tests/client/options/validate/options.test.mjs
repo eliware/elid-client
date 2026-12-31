@@ -50,3 +50,18 @@ test("rejects invalid client settings", () => {
     expect(() => validateOptions(options)).toThrow();
   }
 });
+
+test("allows HTTP callbacks only on the supported loopback hosts", () => {
+  for (const redirectUri of ["http://localhost:3000", "http://127.0.0.1:8080/callback"]) {
+    expect(validateOptions({ ...validOptions, redirectUri }).redirectUri).toBe(redirectUri);
+  }
+  for (const redirectUri of [
+    "http://localhost.example/cb",
+    "http://127.0.0.1@remote.example/cb",
+    "http://localhost:3000/cb?q=1",
+    "http://127.0.0.1/cb#fragment",
+    "http://192.168.1.1/cb",
+  ]) {
+    expect(() => validateOptions({ ...validOptions, redirectUri })).toThrow();
+  }
+});

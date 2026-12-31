@@ -17,7 +17,7 @@ The published package includes source files, guides, examples, specifications, p
 
 Create a separate elid client registration for each application. Store confidential client secrets in the application's approved secret store. Set the issuer, client ID, exact redirect URI, scopes, and optional resource through application runtime configuration.
 
-Add the exact callback URI to the elid registration. The client requires HTTPS for every redirect URI. Use a client secret only when elid registered the application as a confidential client. The library chooses a supported client authentication method from issuer metadata.
+Add the exact callback URI to the elid registration. Use HTTPS for callbacks except on `localhost` and `127.0.0.1`, where HTTP also works. Use the exact port and path from the client registration. Use a client secret only when elid registered the application as a confidential client. The library chooses a supported client authentication method from issuer metadata.
 
 ```js
 import { createEliDClient } from "@eliware/elid-client";

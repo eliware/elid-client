@@ -208,3 +208,21 @@ directives:
         Do not add a password grant or pass credentials through an authorization URL.
       - >-
         Do not use a caller-supplied return URL or issue tokens from an email link.
+  # Identifiers
+  - id: E-1041.4
+    dos:
+      - >-
+        Use snowflake() from @eliware/common for every new unique ID.
+      - >-
+        Keep IDs as exact decimal strings across storage, APIs and messages.
+      - >-
+        Preserve existing IDs and IDs from other systems.
+      - >-
+        Keep state, nonce and PKCE verifiers cryptographically random.
+      - >-
+        Preserve issuer claims and client IDs without conversion.
+      - >-
+        Test IDs above Number.MAX_SAFE_INTEGER without precision loss.
+    donts:
+      - Do not create UUIDs or use custom ID generators.
+      - Do not use Snowflakes as credentials or proof of access.

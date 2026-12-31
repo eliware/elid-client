@@ -1,4 +1,4 @@
-version: "27.0"
+version: "27.0.1"
 description: Local requirements for the elid OAuth and OpenID Connect client library.
 directives:
   - id: E-1041.0
@@ -96,3 +96,115 @@ directives:
       - Do not call the greeting scaffold the finished elid client.
       - Do not log credentials, authorization codes, tokens, verifiers, or user input.
       - Do not read production credentials or use a production issuer in automated tests.
+  # Account navigation
+  - id: E-1041.1
+    dos:
+      - >-
+        Provide getAccountActions() for the supported actions in verified discovery metadata.
+      - >-
+        Provide createAccountRequest(action) for registration, password change and password
+        recovery.
+      - >-
+        Use the existing authorization request builder and return authorizationUrl and
+        transaction.
+      - >-
+        Include elid_action only for an explicit supported request.
+      - >-
+        Preserve state, nonce, S256 PKCE and callback checks.
+      - >-
+        Require openid for these helpers.
+      - >-
+        Report unsupported actions through a typed unsupported_provider error.
+      - >-
+        Keep createAuthorizationRequest() unchanged for ordinary sign-in.
+      - >-
+        Preserve existing OAuth-only behavior.
+      - >-
+        Expose both helpers in the public API and TypeScript declarations.
+    donts:
+      - >-
+        Do not accept arbitrary destination URLs.
+      - >-
+        Do not add account endpoints to required discovery fields.
+      - >-
+        Do not collect passwords, email proofs or recovery links.
+      - >-
+        Do not send mail from the client.
+  # Application integration
+  - id: E-1041.2
+    dos:
+      - >-
+        Document account links, callback validation, cancellation, expiry and a new sign-in
+        after recovery.
+      - >-
+        Show how two application replicas share one-use transactions and application sessions
+        through SQL.
+      - >-
+        Use getUserInfo with the expected subject to check access after password changes and
+        during session renewal.
+      - >-
+        Document checks before protected access and during open WebSocket sessions.
+      - >-
+        End local sessions on confirmed revocation.
+      - >-
+        If provider checks fail temporarily, deny protected access until validation succeeds.
+      - >-
+        Test supported actions, missing metadata, malformed lists, disabled options, issuer
+        mismatch and rejected callbacks.
+      - >-
+        Test stale discovery data, state replay and subject mismatch.
+      - >-
+        Verify sign-in with older issuers.
+      - >-
+        Check package exports, type declarations and isolated server integration with two
+        application replicas.
+    donts:
+      - >-
+        Do not rely on provider logout to remove application cookies or SQL sessions.
+      - >-
+        Do not put issuer-specific hostnames, email settings or credentials in this package.
+  # Account discovery and authorization
+  - id: E-1041.3
+    dos:
+      - >-
+        Use elid_account_actions_supported as an optional array of strings in issuer metadata.
+      - >-
+        Use `register`, `change_password` and `forgot_password` as the only supported action
+        names.
+      - >-
+        Advertise only enabled actions.
+      - >-
+        If the list is missing or malformed, offer no account actions.
+      - >-
+        Ignore unknown names and remove duplicates.
+      - >-
+        Keep ordinary authorization available.
+      - >-
+        Use the verified authorization_endpoint with one elid_action parameter for account
+        navigation.
+      - >-
+        Require a valid OpenID Connect request.
+      - >-
+        Reject unknown, repeated or disabled actions before showing a page.
+      - >-
+        Honor the requested action before automatic login.
+      - >-
+        Require sign-in for password changes without an active session.
+      - >-
+        Keep the validated authorization context on the server.
+      - >-
+        Link it to the initiating browser and issuer.
+      - >-
+        After success, continue through standard authorization only for a valid transaction in
+        the initiating browser.
+      - >-
+        If the transaction expires or the browser changes, offer a new sign-in without
+        forwarding previous authorization data.
+      - >-
+        For cancellation, return access_denied with the initial state only to a validated
+        callback.
+    donts:
+      - >-
+        Do not add a password grant or pass credentials through an authorization URL.
+      - >-
+        Do not use a caller-supplied return URL or issue tokens from an email link.

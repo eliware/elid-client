@@ -49,6 +49,7 @@ test("creates a supported account request with existing PKCE fields", async () =
   expect(url.searchParams.getAll("elid_action")).toEqual(["register"]);
   expect(url.searchParams.get("state")).toBe(request.transaction.state);
   expect(url.searchParams.get("nonce")).toBe(request.transaction.nonce);
+  expect(url.searchParams.get("redirect_uri")).toBe("https://app.example/callback");
   expect(url.searchParams.get("code_challenge_method")).toBe("S256");
 });
 
@@ -62,6 +63,14 @@ test("preserves ordinary sign in for legacy issuers", async () => {
   ).toBe(false);
   await expect(subject.createAccountRequest("register")).rejects.toMatchObject({
     code: "unsupported_provider",
+  });
+});
+
+test("rejects account discovery from a mismatched issuer", async () => {
+  await expect(
+    client({ ...metadata, issuer: "https://other.example" }).getAccountActions(),
+  ).rejects.toMatchObject({
+    code: "issuer_mismatch",
   });
 });
 

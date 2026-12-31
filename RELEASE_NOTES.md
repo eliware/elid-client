@@ -1,5 +1,11 @@
 # Release Notes
 
+## 27.0.1 — 2026-12-31
+
+### Changed
+
+- Prepare the 27.0.1 package patch release.
+
 ## 27.0.0 — 2026-12-27
 
 ### Changed

@@ -31,6 +31,22 @@ test("creates a PKCE authorization request and one-time transaction values", () 
   expect(request.transaction.codeVerifier).toBe(verifier);
 });
 
+test("adds an explicit account action without changing ordinary authorization", () => {
+  const metadata = {
+    authorization_endpoint: "https://issuer.example/authorize",
+    scopes_supported: ["openid", "profile"],
+    resource_parameter_supported: true,
+  };
+  const standard = new URL(createAuthorizationRequest(config, metadata).authorizationUrl);
+  const account = new URL(
+    createAuthorizationRequest(config, metadata, "register").authorizationUrl,
+  );
+  expect(standard.searchParams.has("elid_action")).toBe(false);
+  expect(account.searchParams.getAll("elid_action")).toEqual(["register"]);
+  expect(account.searchParams.get("code_challenge_method")).toBe("S256");
+  expect(account.searchParams.has("nonce")).toBe(true);
+});
+
 test("omits resource when no resource is configured", () => {
   const request = createAuthorizationRequest(
     { ...config, resource: undefined },

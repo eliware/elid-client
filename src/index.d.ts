@@ -36,9 +36,16 @@ export type TokenSet = {
   identity?: { issuer: string; subject: string };
 };
 
+export type AccountAction = "register" | "change_password" | "forgot_password";
+
 export type EliDClient = {
   discover(): Promise<Record<string, unknown>>;
   createAuthorizationRequest(): Promise<{
+    authorizationUrl: string;
+    transaction: AuthorizationTransaction;
+  }>;
+  getAccountActions(): Promise<AccountAction[]>;
+  createAccountRequest(action: AccountAction): Promise<{
     authorizationUrl: string;
     transaction: AuthorizationTransaction;
   }>;

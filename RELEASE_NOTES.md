@@ -5,6 +5,7 @@
 ### Changed
 
 - Prepare the 27.0.1 package patch release.
+- Add issuer-discovered account actions and PKCE account requests.
 
 ## 27.0.0 — 2026-12-27
 

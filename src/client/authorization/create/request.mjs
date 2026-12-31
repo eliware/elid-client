@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { ElidClientError } from "../../errors/client-error.mjs";
 import createAuthorizationTransaction from "./transaction.mjs";
 
-export default function createAuthorizationRequest(config, metadata) {
+export default function createAuthorizationRequest(config, metadata, accountAction) {
   if (
     Array.isArray(metadata.scopes_supported) &&
     config.scopes.some((scope) => !metadata.scopes_supported.includes(scope))
@@ -30,6 +30,7 @@ export default function createAuthorizationRequest(config, metadata) {
   url.searchParams.set("code_challenge", codeChallenge);
   url.searchParams.set("code_challenge_method", "S256");
   if (config.resource) url.searchParams.set("resource", config.resource);
+  if (accountAction !== undefined) url.searchParams.set("elid_action", accountAction);
   return {
     authorizationUrl: url.href,
     transaction,

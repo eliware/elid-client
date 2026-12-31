@@ -86,6 +86,8 @@ The result contains `authorizationUrl` and `transaction`. The transaction contai
 
 Store each transaction once in the application session store. Consume and delete it when the callback arrives. This library does not provide session storage or callback routes.
 
+Use `getAccountActions()` to read supported actions from issuer metadata. Use `createAccountRequest(action)` to make an S256 PKCE request for an advertised action. Supported actions are `register`, `change_password`, and `forgot_password`. These helpers require the `openid` scope. Older issuers return no account actions and keep ordinary sign-in available.
+
 ## Send the authorization code
 
 ```js

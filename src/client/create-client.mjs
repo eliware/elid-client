@@ -3,6 +3,8 @@ import createAuthorizationRequest from "./authorization/create/request.mjs";
 import validateTransaction from "./authorization/validate-transaction.mjs";
 import { ElidClientError } from "./errors/client-error.mjs";
 import createMetadataLoader from "./discovery/create/loader.mjs";
+import readAccountActions from "./discovery/account-actions.mjs";
+import validateAccountAction from "./discovery/account-actions/validate.mjs";
 import validateOptions from "./options/validate/options.mjs";
 import validateIdentity from "./options/validate/identity.mjs";
 import createIdTokenVerifier from "./protocol/id-token-verifier.mjs";
@@ -94,12 +96,25 @@ function createEliDClient(options = {}) {
     return request;
   }
 
+  async function getAccountActions() {
+    const metadata = await loadMetadata();
+    return readAccountActions(metadata);
+  }
+
+  async function createAccountRequest(action) {
+    const metadata = await loadMetadata();
+    validateAccountAction(action, metadata, config);
+    return createAuthorizationRequest(config, metadata, action);
+  }
+
   return Object.freeze({
     discover: async () => {
       logDebug("Issuer discovery started", "discoverIssuer");
       return structuredClone(await loadMetadata());
     },
     createAuthorizationRequest: createRequest,
+    getAccountActions,
+    createAccountRequest,
     exchangeAuthorizationCode,
     getUserInfo,
     refreshTokens,

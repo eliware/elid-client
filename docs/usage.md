@@ -93,6 +93,22 @@ OAuth-only clients can refresh without a nonce. Save replacement tokens atomical
 
 Token responses include a bearer `accessToken`. They can include a `refreshToken`, `expiresIn`, and granted `scope`. OpenID Connect responses can also include `idToken`, `idTokenClaims`, and `identity`. Each of these fields is optional.
 
+## Add account actions
+
+Call `getAccountActions()` to read the enabled actions from verified issuer metadata. Call
+`createAccountRequest(action)` only for one returned action. Store its transaction using the same
+one-use server storage as an ordinary sign-in. Keep the provider's account page and all credentials
+with the provider.
+
+Use a shared SQL store when an application runs multiple replicas. Save each transaction once with
+its Snowflake ID, issuer, browser session, state, expiry, and used status. Consume it atomically
+before processing a callback. A cancellation callback may return `access_denied` only when its
+state matches the saved transaction. Reject expired, replayed, or browser-mismatched callbacks.
+
+After password recovery, require a new sign-in. Check the expected subject with `getUserInfo()`
+before protected actions and during session renewal. Close local sessions after confirmed
+revocation. If issuer checks fail, deny protected access until they succeed.
+
 ## Run the discovery example
 
 Set `ELID_ISSUER_URL`, `ELID_CLIENT_ID`, `ELID_REDIRECT_URI`, and `ELID_SCOPES` in the process environment. Set `NODE_EXTRA_CA_CERTS` when the local issuer uses a private test CA.

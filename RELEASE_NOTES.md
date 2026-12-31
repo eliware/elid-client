@@ -2,10 +2,15 @@
 
 ## 27.0.1 — 2026-12-31
 
+### Added
+
+- Add issuer-discovered account actions for registration, password changes, and password recovery.
+- Create account authorization requests with the existing S256 PKCE flow.
+
 ### Changed
 
-- Prepare the 27.0.1 package patch release.
-- Add issuer-discovered account actions and PKCE account requests.
+- Keep standard sign-in available when an issuer does not advertise account actions.
+- Set the package patch version to 27.0.1.
 
 ## 27.0.0 — 2026-12-27
 

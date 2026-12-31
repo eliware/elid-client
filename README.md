@@ -23,7 +23,7 @@ Node.js client library for elid OAuth and OpenID Connect flows, with issuer disc
 
 ## Features
 
-Use shared issuer discovery, Authorization Code with PKCE, ID Token verification, UserInfo, token refresh, and token revocation.
+Use shared issuer discovery, Authorization Code with PKCE, ID Token verification, UserInfo, token refresh, token revocation, and optional account action requests.
 
 ## Requirements
 

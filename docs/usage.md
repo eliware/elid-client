@@ -107,7 +107,18 @@ state matches the saved transaction. Reject expired, replayed, or browser-mismat
 
 After password recovery, require a new sign-in. Check the expected subject with `getUserInfo()`
 before protected actions and during session renewal. Close local sessions after confirmed
-revocation. If issuer checks fail, deny protected access until they succeed.
+revocation. Check active WebSocket sessions again. If issuer checks fail, deny protected access until
+they succeed.
+
+If an account request expires or the browser changes, discard the transaction. Start a new sign-in
+without forwarding the previous account request data. If the issuer advertises no account actions,
+keep ordinary sign-in available.
+
+## Return to the earlier version
+
+The verified baseline is `@eliware/elid-client@27.0.0`. To return from 27.0.1, pin that version and
+remove calls to `getAccountActions()` and `createAccountRequest()`. Keep ordinary sign-in on
+`createAuthorizationRequest()`.
 
 ## Run the discovery example
 

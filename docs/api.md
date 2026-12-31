@@ -1,6 +1,6 @@
 # API reference
 
-The package exports `createEliDClient` and `ElidClientError` from its root. The client supports Node.js server-side OAuth and OpenID Connect flows.
+The package exports `createEliDClient` and `ElidClientError` from its root. Its declarations also export `EliDClient`, `AccountAction`, `AuthorizationTransaction`, `EliDClientOptions`, and `TokenSet` types.
 
 The published package includes `src/`, `docs/`, `examples/`, and `specs/`. It also includes the README, license, release notes, package metadata, and repository instructions.
 
@@ -86,7 +86,7 @@ The result contains `authorizationUrl` and `transaction`. The transaction contai
 
 Store each transaction once in the application session store. Consume and delete it when the callback arrives. This library does not provide session storage or callback routes.
 
-Use `getAccountActions()` to read supported actions from issuer metadata. Use `createAccountRequest(action)` to make an S256 PKCE request for an advertised action. Supported actions are `register`, `change_password`, and `forgot_password`. These helpers require the `openid` scope. Older issuers return no account actions and keep ordinary sign-in available.
+Use `getAccountActions()` to read supported actions from verified issuer metadata. Use `createAccountRequest(action)` to make an S256 PKCE request for an advertised action. Supported actions are `register`, `change_password`, and `forgot_password`. These helpers require the `openid` scope. Older issuers return no account actions and keep ordinary sign-in available. An unsupported or disabled action throws `ElidClientError` with code `unsupported_provider`.
 
 ## Send the authorization code
 
